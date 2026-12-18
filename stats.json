@@ -1,0 +1,38 @@
+{
+  "dumped_at": "2026-12-18",
+  "source": "v2rayN guiConfigs/guiNDB.db (guiConfigs) + C:\\Users\\wbkardo-pc1\\.v2ray-local",
+  "total_profiles_raw": 6975,
+  "total_share_links_deduped": 6766,
+  "total_local_client_links": 6,
+  "raw_counts_by_protocol": {
+    "shadowsocks": 1187,
+    "vless": 28,
+    "trojan": 4900,
+    "hysteria": 805,
+    "hysteria2": 53,
+    "wireguard": 1,
+    "tuic": 1
+  },
+  "deduped_counts_by_protocol": {
+    "trojan": 4727,
+    "shadowsocks": 1175,
+    "vless": 27,
+    "hysteria": 779,
+    "hysteria2": 51,
+    "tuic": 1,
+    "wireguard": 0
+  },
+  "unique_endpoints": 2799,
+  "neshan_nre_registry": {
+    "note": "neshan_research_engine MySQL registry (P-66), sealed at rest — not republished here",
+    "egress_configs": 3616,
+    "by_protocol": {
+      "vless": 2488,
+      "ss": 722,
+      "vmess": 227,
+      "trojan": 143,
+      "hysteria2": 36
+    },
+    "network_subscriptions": 15
+  }
+}

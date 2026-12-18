@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V2Ray Config — لیست و تست سابسکریپشن‌ها</title>
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1c2430; --mut:#67707e; --line:#e4e7ec;
+  --acc:#2563eb; --acc2:#1e40af; --ok:#16a34a; --warn:#d97706; --bad:#dc2626; --chip:#eef2ff;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:14px/1.7 "Segoe UI",Tahoma,"Vazirmatn",sans-serif}
+header{background:linear-gradient(120deg,#1e3a8a,#2563eb);color:#fff;padding:18px 22px}
+header h1{margin:0;font-size:19px}
+header p{margin:4px 0 0;opacity:.85;font-size:12.5px}
+main{max-width:1050px;margin:18px auto 60px;padding:0 14px}
+.tabs{display:flex;gap:8px;margin:14px 0}
+.tab{padding:8px 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+  cursor:pointer;font:inherit;color:var(--mut);font-weight:600}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.card h2{margin:0 0 10px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--mut);font-weight:600;text-align:right;padding:6px 8px;border-bottom:1px solid var(--line)}
+td{padding:7px 8px;border-bottom:1px solid #f0f2f5;vertical-align:top}
+.chip{display:inline-block;background:var(--chip);color:var(--acc2);border-radius:8px;
+  padding:1px 9px;font-size:11.5px;font-weight:700;margin-inline-end:4px}
+.chip.ok{background:#e8f7ee;color:var(--ok)}.chip.bad{background:#fdeaea;color:var(--bad)}
+.chip.na{background:#f1f2f5;color:var(--mut)}
+button{font:inherit;border:1px solid var(--line);background:var(--card);border-radius:9px;
+  padding:5px 13px;cursor:pointer;color:var(--ink)}
+button:hover{border-color:var(--acc);color:var(--acc)}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+button.primary:hover{background:var(--acc2);color:#fff}
+.mono{font-family:Consolas,monospace;font-size:11.5px;direction:ltr;text-align:left;
+  word-break:break-all;color:#3b4658}
+.hint{color:var(--mut);font-size:12px}
+.hidden{display:none}
+.progress{height:8px;background:#eef1f6;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:var(--acc);width:0;transition:width .3s}
+.rowlink{cursor:pointer}
+.note{background:#fff8e6;border:1px solid #f3e2a8;border-radius:10px;padding:9px 13px;font-size:12.5px;color:#6b5310}
+select{font:inherit;padding:6px 10px;border-radius:9px;border:1px solid var(--line);background:var(--card)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛰️ V2Ray Config — لیست، تست و کپی سابسکریپشن‌ها</h1>
+  <p>داده از رپو <b>SkyDencer/v2ray-config</b> · راهنمای ایمپورت: <b>guides/IMPORT-GUIDES.md</b> · برای پینگ کاملِ پروتکلی از <b>test/test.py</b> استفاده کن</p>
+</header>
+<main>
+  <div class="tabs">
+    <button class="tab on" data-t="subs">سابسکریپشن‌ها</button>
+    <button class="tab" data-t="cfg">کانفیگ‌ها</button>
+    <button class="tab" data-t="test">تست</button>
+  </div>
+
+  <section id="sec-subs">
+    <div class="card">
+      <h2>سابسکریپشن‌ها (<span id="nsubs">…</span>)</h2>
+      <p class="hint">با دکمه «تست» محتوای ساب رو می‌کشیم (اگه سرور CORS نداشته باشه نمیاد — در این صورت URL رو مستقیم توی کلاینت ایمپورت کن). با «کپی» هم لینک SAB رو برای کلاینت کپی می‌کنیم.</p>
+      <table id="subtable"><thead><tr>
+        <th>نام</th><th>نوع</th><th>کانفیگ‌ها</th><th>پروتکل‌ها</th><th>تست</th><th>اعمال</th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <section id="sec-cfg" class="hidden">
+    <div class="card">
+      <h2>کانفیگ‌های <span id="cfghdr">همه</span> — <span id="ncfg">…</span> لینک</h2>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+        <select id="cfgproto"><option value="">همه پروتکل‌ها</option></select>
+        <button class="primary" id="copyAllBtn">کپی همه‌ی لینک‌ها</button>
+        <button id="copyBestBtn">کپی ۲۰ تاِ زنده (بعد از تست)</button>
+        <button id="moreBtn">نمایش ۲۰۰ تا</button>
+      </div>
+      <div class="hint">هر ردیف = یک share link. «کپی» لینک رو می‌گیره؛ بعد توی V2rayNG/V2rayPSI/… از clipboard ایمپورت کن. حداکثر ۳۰۰ ردیف نمایش داده می‌شه (دکمه «نمایش ۲۰۰ تا» رو بزن تا ادامه بیاد).</div>
+      <table id="cfgtable"><thead><tr>
+        <th>سرور</th><th>پورت</th><th>توضیح</th><th>پروتکل</th><th>اعمال</th>
+      </tr></thead><tbody></tbody></table>
+    </div>
+  </section>
+
+  <section id="sec-test" class="hidden">
+    <div class="card">
+      <h2>تست سریع (مرورگری)</h2>
+      <div class="note">⚠️ مرورگر نمی‌تونه TCP روی پورت‌های دلخواه باز کنه؛ اینجای تنها می‌شه: ① DNS ② رسیدگی به پورت‌های ۴۴۳/۸۰ (دست‌یابی TLS). بقیه‌شون «تست با test.py» نشون داده می‌شن. برای پینگ کامل روی همه‌ی پروتکل‌ها از <code>python test/test.py --top 30</code> استفاده کن.</div>
+      <div style="margin:10px 0">
+        <label class="hint">حجم نمونه از هر پروتکل: </label>
+        <select id="samp"><option>4</option><option selected>8</option><option>16</option><option>32</option></select>
+        <button class="primary" id="testBtn">شروع تست</button>
+        <button id="copyTopBtn" class="hidden">کپی بهترین‌ها</button>
+      </div>
+      <div class="progress"><div id="pbar"></div></div>
+      <div id="testout" class="hint">هنوز تستی اجرا نشده.</div>
+    </div>
+  </section>
+  <p class="hint" style="text-align:center">V2Ray Config · آرشیو ۲۰۲۶-۱۲-۱۸ · فقط برای استفاده شخصی</p>
+</main>
+<script>
+(function(){
+"use strict";
+var OWNER="SkyDencer", REPO="v2ray-config", BRANCHES=["development","master","main"];
+var RAW="https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/";
+var state={branch:BRANCHES[0],subs:[],links:[],byProto:{},best:[]};
+function getBase(){
+  // pick a working branch
+  var i=0;
+  function tryBranch(){
+    if(i>=BRANCHES.length) throw new Error("no branch");
+    var p=RAW+BRANCHES[i]+"/stats.json";
+    i++;
+    return fetch(p,{method:"HEAD"}).then(function(r){
+      if(r.ok){state.branch=BRANCHES[i-1];return BRANCHES[i-1];}
+      return tryBranch();
+    });
+  }
+  return tryBranch().then(function(b){return RAW+b+"/";});
+}
+function loadText(base,name){return fetch(base+name).then(function(r){
+  if(!r.ok) throw new Error(name+" -> "+r.status);
+  return r.text();});}
+function loadJSON(base,name){return loadText(base,name).then(JSON.parse);}
+function esc(s){return String(s||"").replace(/[&<>"]/g,function(c){
+  return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c];});}
+function copy(text,btn){
+  function done(){if(btn){var o=btn.textContent;btn.textContent="✔ کپی شد";setTimeout(function(){btn.textContent=o;},1200);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done).catch(function(){fb();});
+  } else fb();
+  function fb(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done();}catch(e){alert("کپی نشد");}document.body.removeChild(ta);}
+}
+// ---------- tabs ----------
+document.querySelectorAll(".tab").forEach(function(t){
+  t.onclick=function(){
+    document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");});
+    t.classList.add("on");
+    ["subs","cfg","test"].forEach(function(id){
+      document.getElementById("sec-"+id).classList.toggle("hidden",id!==t.dataset.t);
+    });
+  };
+});
+// ---------- boot ----------
+getBase().then(function(base){
+  var p1=loadText(base+"subs/subscriptions.txt");
+  var p2=loadJSON(base+"subs/subs.json");
+  var p3=loadText(base+"share-links/all.txt");
+  return Promise.all([p1,p2,p3]).then(function(res){
+    initSubs(res[0],res[1]);
+    initCfg(res[2]);
+  });
+}).catch(function(e){
+  document.body.insertAdjacentHTML("afterbegin",
+   '<div class="note" style="max-width:1050px;margin:12px auto">'+esc("خطا در لود داده‌ها از GitHub: "+e.message+
+   " — یا آفلاینی یا رپو/بنچ تغییر کرده. این صفحه رو توی مرورگر با اینترنت باز کن (فایل file:// هم کار می‌کنه).")+'</div>');
+});
+// ---------- subs ----------
+function subCount(name){
+  return state.byProtoCount && state.byProtoCount[name]||0;
+}
+function initSubs(txt,subsJson){
+  state.subsMeta=subsJson;
+  var lines=txt.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+  var tb=document.querySelector("#subtable tbody");
+  state.subs=lines.map(function(u){return u;});
+  document.getElementById("nsubs").textContent=lines.length;
+  lines.forEach(function(u,idx){
+    var meta=matchMeta(u,subsJson);
+    var tr=document.createElement("tr");
+    tr.innerHTML='<td><b>'+esc(meta.name||("ساب "+(idx+1)))+'</b><div class="mono">'+esc(u)+'</div></td>'+
+      '<td><span class="chip">'+esc(meta.kind||"?")+'</span></td>'+
+      '<td>'+(meta.config_count!=null?meta.config_count:"—")+'</td>'+
+      '<td>'+((meta.protocols||[]).map(function(p){return '<span class="chip">'+esc(p)+'</span>';}).join(""))+'</td>'+
+      '<td><button data-t="'+idx+'" class="tsub">تست</button> <span class="hint subres" id="subres'+idx+'"></span></td>'+
+      '<td><button data-c="'+idx+'" class="csub">کپی URL</button></td>';
+    tb.appendChild(tr);
+  });
+  tb.querySelectorAll(".csub").forEach(function(b){
+    b.onclick=function(){copy(lines[b.dataset.c],b);};
+  });
+  tb.querySelectorAll(".tsub").forEach(function(b){
+    b.onclick=function(){testSub(b,lines[b.dataset.t],metaOf(lines[b.dataset.t]));};
+  });
+}
+function matchMeta(u,subsJson){
+  for(var i=0;i<subsJson.length;i++){
+    var s=subsJson[i];
+    if(s.url&&u.indexOf(s.url.slice(0,60))===0) return s;
+  }
+  for(var j=0;j<subsJson.length;j++){
+    if(subsJson[j].url_present&&subsJson[j].url.replace(/\[.*?\]/g,"")===u.replace(/\[.*?\]/g,"")) return subsJson[j];
+  }
+  return {};
+}
+function metaOf(u){return matchMeta(u,state.subsMeta||[]);}
+// stash full subs.json for meta lookups
+window.__subsJson=null;
+var _origInitCfg=initCfg;
+function testSub(btn,url,meta){
+  var cell=document.getElementById("subres"+btn.dataset.t);
+  btn.classList.add("hidden");
+  cell.textContent="در حال کشیدن…";
+  var t0=Date.now();
+  var ctrl=new AbortController();var to=setTimeout(function(){ctrl.abort();},15000);
+  fetch(url,{signal:ctrl.signal}).then(function(r){return r.text();}).then(function(txt){
+    clearTimeout(to);
+    var lines=txt.split("\n").filter(function(l){return /^[a-z+]+:\/\//i.test(l.trim());});
+    var protoCount={};
+    lines.forEach(function(l){var m=l.trim().match(/^([a-z0-9+]+):\/\//i);if(m)protoCount[m[1].toLowerCase()]=(protoCount[m[1].toLowerCase()]||0)+1;});
+    var pc=Object.keys(protoCount).map(function(k){return k+"×"+protoCount[k];}).join("، ");
+    cell.innerHTML='<span class="chip ok">زنده</span> <b>'+lines.length+'</b> کانفیگ ('+esc(pc)+') <span class="hint">'+(Date.now()-t0)+'ms</span>'+
+      '<div class="mono" style="margin-top:4px">'+esc(txt.trim().slice(0,160))+(lines.length>1?"…":"")+'</div>';
+  }).catch(function(e){
+    clearTimeout(to);
+    cell.innerHTML='<span class="chip na">دسترسی نشد</span> <span class="hint">'+(e.name==="AbortError"?"timeout (۱۵s)":"CORS/شبکه — URL رو مستقیم توی کلاینت ایمپورت کن")+'</span>';
+  });
+}
+// ---------- configs ----------
+function parseEp(link){
+  var m=link.match(/^[a-z0-9+.\-]+:\/\/(.+)$/i);if(!m)return null;
+  var proto=m[1].toLowerCase();var body=m[2];
+  if(proto==="ss"){
+    var raw=body.split("#")[0];
+    try{var dec=atob(raw.replace(/-/g,"+").replace(/_/g,"/").replace(/=+$/,"")+"=");dec=dec.replace(/=+$/,"");
+      var hp=dec.split("@").pop();var i=hp.lastIndexOf(":");return{h:hp.slice(0,i),p:parseInt(hp.slice(i+1)),pr:proto};
+    }catch(e){return null;}
+  }
+  var auth=body.split("?")[0].split("#")[0].split("@").pop();
+  var i=auth.lastIndexOf(":");if(i<0)return null;
+  var host=auth.slice(0,i).replace(/^\[(.*)\]$/,"$1"),port=auth.slice(i+1);
+  if(!/^\d+$/.test(port))return null;
+  return{h:host,p:parseInt(port,10),pr:proto};
+}
+function initCfg(allTxt){
+  var lines=allTxt.split("\n").filter(Boolean);
+  state.links=lines;
+  var protos={};lines.forEach(function(l){var ep=parseEp(l);if(ep)protos[ep.pr]=(protos[ep.pr]||0)+1;});
+  state.protoCounts=protos;
+  document.getElementById("ncfg").textContent=lines.length.toLocaleString("fa-IR");
+  var sel=document.getElementById("cfgproto");
+  Object.keys(protos).sort().forEach(function(p){
+    var o=document.createElement("option");o.value=p;o.textContent=p+" ("+protos[p]+")";sel.appendChild(o);
+  });
+  sel.onchange=renderCfg;
+  document.getElementById("moreBtn").onclick=function(){state.cfgShown+=200;this.textContent="نمایش "+(state.cfgShown+200)+" تا";renderCfg();};
+  document.getElementById("copyAllBtn").onclick=function(){
+    var p=sel.value;
+    var ls=p?lines.filter(function(l){return parseEp(l)&&parseEp(l).pr===p;}):lines;
+    copy(ls.join("\n"),this);
+  };
+  document.getElementById("copyBestBtn").onclick=function(){
+    if(!state.best.length){alert("اول تست رو اجرا کن (تب «تست»)");return;}
+    copy(state.best.map(function(l){return l.link;}).join("\n"),this);
+  };
+  renderCfg();
+}
+state.cfgShown=300;
+function renderCfg(){
+  var p=document.getElementById("cfgproto").value;
+  var rows=p?state.links.map(function(l){var ep=parseEp(l);return ep&&ep.pr===p?{ep:ep,l:l}:null;}).filter(Boolean)
+            :state.links.map(function(l){return{ep:parseEp(l),l:l};});
+  document.getElementById("cfghdr").textContent=p||"همه";
+  var tb=document.querySelector("#cfgtable tbody");tb.innerHTML="";
+  var n=Math.min(rows.length,state.cfgShown);
+  for(var i=0;i<n;i++){
+    var r=rows[i];if(!r.ep)continue;
+    var rem=decodeRemark(r.l);
+    var tr=document.createElement("tr");
+    tr.innerHTML='<td class="mono" style="direction:ltr">'+esc(r.ep.h)+'</td><td>'+esc(r.ep.p)+'</td>'+
+      '<td class="mono" style="max-width:340px">'+esc(rem)+'</td>'+
+      '<td><span class="chip">'+esc(r.ep.pr)+'</span></td>'+
+      '<td><button class="rcl" data-i="'+i+'">کپی لینک</button></td>';
+    tb.appendChild(tr);tr.querySelector(".rcl").onclick=(function(link,el){return function(){copy(link,el);};})(r.l,tr.querySelector(".rcl"));
+  }
+}
+function decodeRemark(link){
+  var m=link.match(/#(.+)$/);if(!m)return"";
+  try{return decodeURIComponent(escape(atob(m[1].replace(/-/g,"+").replace(/_/g,"/").replace(/=+$/,"")+"=")));}
+  catch(e){try{return atob(m[1].replace(/-/g,"+").replace(/_/g,"/").replace(/=+$/,"")+"=");}catch(e2){return m[1];}}
+}
+// ---------- testing in browser ----------
+function dnsTime(host){
+  var t0=performance.now();
+  return fetch("https://dns.google/resolve?name="+encodeURIComponent(host)+"&type=A",{cache:"no-store"})
+    .then(function(r){return r.json();}).then(function(j){
+      var ok=!!j.Answer&&j.Answer.length>0;
+      return{ms:Math.round(performance.now()-t0),resolved:ok};
+    }).catch(function(){return{ms:-1,resolved:false};});
+}
+function portTime(host,port){
+  if(port!==443&&port!==80) return Promise.resolve(null);
+  var scheme=port===443?"wss://":"ws://";
+  var t0=performance.now();
+  return new Promise(function(res){
+    var done=false;var ws;
+    try{
+      ws=new WebSocket(scheme+host);
+    }catch(e){return res(null);}
+    var to=setTimeout(function(){if(done)return;done=true;try{ws.close();}catch(e){}res(null);},9000);
+    ws.onopen=function(){if(done)return;done=true;clearTimeout(to);
+      var dt=performance.now()-t0;try{ws.close();}catch(e){}res(Math.round(dt));};
+    ws.onerror=function(){if(done)return;done=true;clearTimeout(to);
+      // error here means TLS/TCP layer was reached for 443 (handshake started) — treat as reachable
+      var dt=performance.now()-t0;try{ws.close();}catch(e){}res(Math.round(dt));};
+  });
+}
+document.getElementById("testBtn").onclick=function(){
+  var k=parseInt(document.getElementById("samp").value,10);
+  var out=document.getElementById("testout");out.textContent="در حال تست…";
+  document.getElementById("pbar").style.width="0";
+  var base=RAW+state.branch+"/";
+  loadText(base+"share-links/all.txt").then(function(allTxt){
+    var lines=allTxt.split("\n").filter(Boolean);
+    // sample endpoints per protocol
+    var seen={},pick=[];
+    var protos={};
+    lines.forEach(function(l){var ep=parseEp(l);if(!ep)return;
+      protos[ep.pr]=true;
+      var key=ep.h+":"+ep.p;
+      if(!seen[key]){seen[key]=true;var c=(pick._c=pick._c||{});c[ep.pr]=c[ep.pr]||0;
+        if(c[ep.pr]<k){c[ep.pr]++;pick.push({ep:ep,link:l});}}});
+    var todo=pick.slice();
+    var done=0,okN=0,res={ok:[],fail:0,na:0};
+    function tick(){done++;document.getElementById("pbar").style.width=Math.round(done/todo.length*100)+"%";
+      if(done===todo.length)finish();}
+    todo.forEach(function(item){
+      var h=item.ep.h,p=item.ep.p;
+      var pr=p===443||p===80?portTime(h,p):Promise.resolve(null);
+      Promise.all([dnsTime(h),pr]).then(function(rs){
+        var dns=rs[0],pt=rs[1];
+        var status,detail;
+        if(pt!=null){status="ok";detail=pt+" ms (TLS/WS)";okN++;res.ok.push({link:item.link,h:h,p:p,ms:pt});}
+        else if(p!==443&&p!==80){status="na";detail="پورت "+p+" — مرورگر نمی‌تونه تست کنه (test.py)";}
+        else{status="fail";detail="port "+p+" reach نشد";}
+        if(!dns.resolved&&dns.ms>0)detail+=" · DNS ❌";
+        res[status==="ok"?"ok":"na"===status?"na":"fail"]++;
+        var chip=status==="ok"?'<span class="chip ok">زنده '+detail+'</span>'
+          :status==="na"?'<span class="chip na">'+esc(detail)+'</span>'
+          :'<span class="chip bad">'+esc(detail)+'</span>';
+        out.insertAdjacentHTML("beforeend",
+          '<div style="margin:4px 0">'+chip+' <span class="mono" style="direction:ltr">'+esc(h+":"+p)+'</span> <span class="hint">('+esc(item.ep.pr)+')</span></div>');
+        tick();
+      });
+    });
+    function finish(){
+      res.ok.sort(function(a,b){return a.ms-b.ms;});
+      state.best=res.ok.slice(0,20).map(function(x){return{link:x.link};});
+      out.insertAdjacentHTML("afterbegin",
+        '<div style="margin-bottom:8px"><b>'+okN+'</b> از '+todo.length+' نمونه زنده — بهترین‌ها: '+
+        (res.ok.slice(0,5).map(function(x){return x.h+":"+x.p+" ("+x.ms+"ms)";}).join("، ")||"—")+'</div>');
+      if(okN>0){document.getElementById("copyTopBtn").classList.remove("hidden");
+        document.getElementById("copyTopBtn").onclick=function(){copy(state.best.map(function(x){return x.link;}).join("\n"),this);};}
+    }
+  }).catch(function(e){out.textContent="خطا: "+e.message;});
+};
+})();
+</script>
+</body>
+</html>

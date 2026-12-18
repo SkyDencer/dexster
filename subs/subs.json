@@ -1,0 +1,204 @@
+[
+  {
+    "name": "telegram",
+    "url": "",
+    "url_present": false,
+    "kind": "local-group",
+    "config_count": 115,
+    "protocols": [
+      "hysteria",
+      "shadowsocks",
+      "trojan",
+      "vless"
+    ]
+  },
+  {
+    "name": "github",
+    "url": "",
+    "url_present": false,
+    "kind": "local-group",
+    "config_count": 666,
+    "protocols": [
+      "hysteria",
+      "shadowsocks",
+      "trojan",
+      "vless"
+    ]
+  },
+  {
+    "name": "sub webkardo",
+    "url": "https://api.atrvatam.com/api-get/[TOKEN-MASKED-full-URL-in-local-copy]",
+    "url_present": true,
+    "kind": "api-subscription",
+    "config_count": 22,
+    "protocols": [
+      "trojan"
+    ]
+  },
+  {
+    "name": "banger",
+    "url": "",
+    "url_present": false,
+    "kind": "local-group",
+    "config_count": 69,
+    "protocols": [
+      "hysteria",
+      "shadowsocks",
+      "trojan",
+      "vless"
+    ]
+  },
+  {
+    "name": "Vip Gold",
+    "url": "https://api.atrvatam.com/api-get/[TOKEN-MASKED-full-URL-in-local-copy]",
+    "url_present": true,
+    "kind": "api-subscription",
+    "config_count": 22,
+    "protocols": [
+      "trojan"
+    ]
+  },
+  {
+    "name": "sub 1 BarryFar",
+    "url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Sub1.txt",
+    "url_present": true,
+    "kind": "public-github-sub",
+    "config_count": 405,
+    "protocols": [
+      "hysteria2",
+      "shadowsocks"
+    ]
+  },
+  {
+    "name": "Sub 2 Barry Far",
+    "url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Sub2.txt",
+    "url_present": true,
+    "kind": "public-github-sub",
+    "config_count": 451,
+    "protocols": [
+      "shadowsocks"
+    ]
+  },
+  {
+    "name": "Sub 3 BarryFar",
+    "url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Sub3.txt",
+    "url_present": true,
+    "kind": "public-github-sub",
+    "config_count": 496,
+    "protocols": [
+      "hysteria",
+      "shadowsocks"
+    ]
+  },
+  {
+    "name": "Sub 4 BarryFar",
+    "url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Sub4.txt",
+    "url_present": true,
+    "kind": "public-github-sub",
+    "config_count": 495,
+    "protocols": [
+      "hysteria",
+      "trojan"
+    ]
+  },
+  {
+    "name": "Sub 6 BarryFar",
+    "url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Sub6.txt",
+    "url_present": true,
+    "kind": "public-github-sub",
+    "config_count": 500,
+    "protocols": [
+      "trojan"
+    ]
+  },
+  {
+    "name": "Sub 5 BarryFar",
+    "url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Sub5.txt",
+    "url_present": true,
+    "kind": "public-github-sub",
+    "config_count": 500,
+    "protocols": [
+      "trojan"
+    ]
+  },
+  {
+    "name": "Sub 7 BarryFar",
+    "url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Sub7.txt",
+    "url_present": true,
+    "kind": "public-github-sub",
+    "config_count": 500,
+    "protocols": [
+      "trojan"
+    ]
+  },
+  {
+    "name": "Sub 8 BarryFar",
+    "url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Sub8.txt",
+    "url_present": true,
+    "kind": "public-github-sub",
+    "config_count": 500,
+    "protocols": [
+      "trojan"
+    ]
+  },
+  {
+    "name": "Sub 9 BarryFar",
+    "url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Sub9.txt",
+    "url_present": true,
+    "kind": "public-github-sub",
+    "config_count": 500,
+    "protocols": [
+      "trojan"
+    ]
+  },
+  {
+    "name": "Sub 10 BarryFar",
+    "url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Sub10.txt",
+    "url_present": true,
+    "kind": "public-github-sub",
+    "config_count": 500,
+    "protocols": [
+      "trojan"
+    ]
+  },
+  {
+    "name": "Sub 11 BarryFar",
+    "url": "https://raw.githubusercontent.com/barry-far/V2ray-Config/refs/heads/main/Sub11.txt",
+    "url_present": true,
+    "kind": "public-github-sub",
+    "config_count": 500,
+    "protocols": [
+      "trojan"
+    ]
+  },
+  {
+    "name": "fibr",
+    "url": "",
+    "url_present": false,
+    "kind": "local-group",
+    "config_count": 224,
+    "protocols": [
+      "hysteria",
+      "hysteria2",
+      "shadowsocks",
+      "trojan",
+      "vless"
+    ]
+  },
+  {
+    "name": "tmp",
+    "url": "",
+    "url_present": false,
+    "kind": "local-group",
+    "config_count": 509,
+    "protocols": [
+      "hysteria",
+      "hysteria2",
+      "shadowsocks",
+      "trojan",
+      "tuic",
+      "vless",
+      "wireguard"
+    ]
+  }
+]

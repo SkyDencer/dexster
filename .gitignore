@@ -1,0 +1,4 @@
+# Results & scratch
+test/test-results.json
+*.log
+.DS_Store
