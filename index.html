@@ -3,244 +3,261 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d1015">
+<meta name="theme-color" content="#0a0b12">
 <title>V2Ray Config</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
-/* ===== tokens: light (default vars) + dark ===== */
+/* ===== v5 tokens: violet on deep space (dark) / soft neutral (light) ===== */
 :root{
-  --bg:#f4f5f8;--card:#ffffff;--card2:#f7f8fa;--line:#e4e7ee;--line2:#edeff4;
-  --ink:#171d29;--mut:#5b6577;--faint:#8b95a7;
-  --acc:#c92a3f;--acc-soft:rgba(201,42,63,.09);
-  --gold:#b07c15;--gold-soft:rgba(176,124,21,.13);
-  --ok:#158a52;--ok-soft:rgba(21,138,82,.11);
-  --topbg:#ffffff;--r:14px;--sh:0 1px 3px rgba(23,29,41,.06);
+  --bg:#f6f6fb;--card:#ffffff;--card2:#f4f3fa;--line:#e5e3f0;--line2:#eeedf6;
+  --ink:#1b1930;--mut:#63617c;--faint:#9492ab;
+  --acc:#6d4df6;--acc2:#8f74ff;--acc-soft:rgba(109,77,246,.10);
+  --gold:#b57708;--gold-soft:rgba(181,119,8,.13);
+  --ok:#189a62;--ok-soft:rgba(24,154,98,.11);
+  --topbg:rgba(255,255,255,.86);
+  --sh:0 1px 2px rgba(27,25,48,.05),0 8px 28px rgba(27,25,48,.07);
   --f:"Vazirmatn","Inter","Segoe UI",Tahoma,sans-serif;
 }
 html[data-theme="dark"]{
-  --bg:#0d1015;--card:#141821;--card2:#1a202c;--line:#262e3d;--line2:#1e2531;
-  --ink:#e9edf5;--mut:#93a0b4;--faint:#5f6b80;
-  --acc:#f04358;--acc-soft:rgba(240,67,88,.14);
-  --gold:#f0b429;--gold-soft:rgba(240,180,41,.14);
-  --ok:#3fd07f;--ok-soft:rgba(63,208,127,.13);
-  --topbg:#11141b;--sh:0 1px 3px rgba(0,0,0,.4);
+  --bg:#0a0b12;--card:#12141f;--card2:#171a29;--line:#262a40;--line2:#1c2032;
+  --ink:#eceaf6;--mut:#9a99b2;--faint:#5f5e78;
+  --acc:#8b5cf6;--acc2:#a78bfa;--acc-soft:rgba(139,92,246,.16);
+  --gold:#e0a63a;--gold-soft:rgba(224,166,58,.15);
+  --ok:#3ecf8e;--ok-soft:rgba(62,207,142,.13);
+  --topbg:rgba(13,14,23,.82);
+  --sh:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 var(--f);-webkit-font-smoothing:antialiased;min-height:100dvh}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.8 var(--f);min-height:100dvh;overflow-x:hidden}
 html[lang="en"] body{font-family:"Inter","Vazirmatn",sans-serif}
 button{font-family:inherit}
 .mono{font-family:Consolas,monospace;font-size:11px;direction:ltr;text-align:left;word-break:break-all}
 .hint{color:var(--mut);font-size:12.5px;margin:4px 0 0}
 .hint.dim{color:var(--faint)}
-/* ===== top bar (solid, no blur) ===== */
-.top{position:sticky;top:0;z-index:60;background:var(--topbg);border-bottom:1px solid var(--line)}
+/* ===== three.js-flavoured background scene ===== */
+#scene{position:fixed;inset:0;z-index:0;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:0;pointer-events:none;opacity:.5;animation:drift 26s ease-in-out infinite alternate}
+.orb.a{width:420px;height:420px;left:-120px;top:-90px;background:radial-gradient(circle,var(--acc) 0%,transparent 70%);opacity:.22}
+.orb.b{width:380px;height:380px;right:-110px;bottom:-60px;background:radial-gradient(circle,#4f46e5 0%,transparent 70%);opacity:.18;animation-delay:-13s}
+@keyframes drift{to{transform:translate(40px,26px) scale(1.08)}}
+/* ===== top bar ===== */
+.top{position:sticky;top:0;z-index:60;background:var(--topbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
 .tin{max-width:820px;margin:0 auto;padding:10px 14px;display:flex;align-items:center;gap:10px}
-.logo{width:38px;height:38px;border-radius:11px;flex:0 0 auto;display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;
-  background:var(--acc);box-shadow:inset 0 0 0 2px var(--gold-soft)}
+.logo{width:38px;height:38px;border-radius:12px;flex:0 0 auto;display:grid;place-items:center;color:#fff;font-weight:900;font-size:16px;
+  background:linear-gradient(135deg,var(--acc),#4f46e5);box-shadow:0 6px 18px var(--acc-soft)}
 .tit{flex:1;min-width:0}
 .tit h1{margin:0;font-size:15px;font-weight:900}
 .tit p{margin:0;font-size:10.5px;color:var(--mut)}
 .tctl{display:flex;gap:6px}
-.iconbtn{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--mut);
-  display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s}
+.iconbtn{min-width:38px;height:38px;border-radius:11px;border:1px solid var(--line);background:var(--card2);color:var(--mut);
+  display:inline-grid;place-items:center;cursor:pointer;transition:background .15s,color .15s,transform .1s;font-family:inherit}
 .iconbtn:hover{color:var(--ink);background:var(--card)}
+.iconbtn:active{transform:scale(.96)}
 .iconbtn svg{width:18px;height:18px}
 .langbtn{width:auto;padding:0 12px;font-size:11.5px;font-weight:900;letter-spacing:.5px;gap:6px}
 .langbtn span{color:var(--faint)}
-.chip{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:2px 10px;font-size:11px;font-weight:800;line-height:1.8}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:9px;padding:2px 10px;font-size:11px;font-weight:800;line-height:1.9}
 .chip .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
 .chip.ok{background:var(--ok-soft);color:var(--ok)}
 .chip.acc{background:var(--acc-soft);color:var(--acc)}
 .chip.gold{background:var(--gold-soft);color:var(--gold)}
 .chip.mut{background:var(--line2);color:var(--mut)}
-/* ===== main / cards ===== */
-main{max-width:820px;margin:0 auto;padding:14px 14px 130px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);padding:16px;margin-bottom:13px}
+/* ===== layout ===== */
+main{max-width:820px;margin:0 auto;padding:14px 14px 140px;position:relative;z-index:1}
+.card{background:var(--card);border:1px solid var(--line2);border-radius:18px;box-shadow:var(--sh);padding:16px;margin-bottom:13px;
+  opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.card.in{opacity:1;transform:none}
 .card h2{margin:0 0 2px;font-size:15px;font-weight:900}
-/* ===== hero welcome ===== */
-.hero{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px;margin-bottom:13px;position:relative}
-.hero .hgrid{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
-.hero .hic{width:52px;height:52px;border-radius:14px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center}
+/* ===== hero ===== */
+.hero{position:relative;overflow:hidden;border:1px solid var(--line2);border-radius:18px;background:linear-gradient(135deg,var(--card) 40%,var(--card2));
+  padding:20px;margin-bottom:13px;box-shadow:var(--sh);opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.hero.in{opacity:1;transform:none}
+.hero .hg{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.hero .hic{width:54px;height:54px;border-radius:15px;background:linear-gradient(135deg,var(--acc),#4f46e5);color:#fff;
+  display:grid;place-items:center;box-shadow:0 8px 22px var(--acc-soft)}
 .hero .hic svg{width:26px;height:26px}
-.hero h3{margin:0;font-size:15.5px;font-weight:900}
-.hero p{margin:2px 0 0;font-size:12.5px;color:var(--mut)}
+.hero h3{margin:0;font-size:16px;font-weight:900}
+.hero p{margin:3px 0 0;font-size:12.5px;color:var(--mut)}
 .hero .hsteps{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.hero .st{display:flex;gap:6px;align-items:center;font-size:11.5px;font-weight:700;color:var(--mut);
-  border:1px solid var(--line);border-radius:9px;padding:5px 10px}
+.hero .st{display:flex;gap:7px;align-items:center;font-size:11.5px;font-weight:700;color:var(--mut);
+  border:1px solid var(--line2);border-radius:10px;padding:5px 11px;background:var(--card2)}
 .hero .st b{color:var(--acc);font-size:12px}
+.hero .hcta{margin-top:13px}
 .hero .hx{position:absolute;left:10px;top:10px}
-@media (max-width:480px){.hero .hgrid{grid-template-columns:1fr}.hero .hic{display:none}}
+@media (max-width:480px){.hero .hg{grid-template-columns:1fr}.hero .hic{display:none}}
 /* ===== buttons ===== */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid var(--line);
-  background:var(--card2);color:var(--ink);border-radius:11px;padding:10px 16px;font-size:13.5px;font-weight:700;
-  cursor:pointer;min-height:46px;transition:background .15s,transform .1s}
+  background:var(--card2);color:var(--ink);border-radius:12px;padding:10px 16px;font-size:13.5px;font-weight:700;
+  cursor:pointer;min-height:46px;transition:background .15s,transform .1s,box-shadow .2s,border-color .2s}
 .btn:hover{background:var(--card)}
 .btn:active{transform:scale(.98)}
 .btn:disabled{opacity:.5;cursor:default}
-.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
-.btn.primary:hover{filter:brightness(1.08);background:var(--acc)}
+.btn.primary{background:linear-gradient(135deg,var(--acc),#4f46e5);border:0;color:#fff;box-shadow:0 8px 22px var(--acc-soft)}
+.btn.primary:hover{filter:brightness(1.06);background:linear-gradient(135deg,var(--acc),#4f46e5)}
 .btn.gold{background:var(--gold);border-color:var(--gold);color:#1c1405}
-.btn.sm{min-height:40px;padding:7px 13px;font-size:12.5px;border-radius:10px}
+.btn.sm{min-height:40px;padding:7px 13px;font-size:12.5px;border-radius:11px}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--mut)}
+.btn.ghost:hover{border-color:var(--line);color:var(--acc);background:var(--acc-soft)}
 .btn svg{width:15px;height:15px;flex:0 0 auto}
-/* ===== styled select (no native look) ===== */
-.sel{appearance:none;-webkit-appearance:none;font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);
-  background:var(--card2) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%23888" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>') no-repeat;
-  background-position:left 12px center;background-size:12px;border:1px solid var(--line);border-radius:11px;
-  padding:10px 14px 10px 34px;min-height:44px;cursor:pointer}
-/* ===== progress (static fill, no shimmer) ===== */
-.prog{display:none;margin-top:12px}
-.prog.on{display:block}
-.ptrack{height:6px;background:var(--line2);border-radius:99px;overflow:hidden}
-.pfill{height:100%;width:0%;background:var(--acc);border-radius:99px;transition:width .3s}
-.plbl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:5px}
+/* ===== skeleton ===== */
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+.skel{background:var(--card2);border:1px solid var(--line2);border-radius:13px;padding:13px;margin-bottom:9px;animation:pulse 1.4s ease-in-out infinite}
+.skel .sl{height:10px;border-radius:6px;background:var(--line);margin-bottom:8px}
+.skel .sl.w60{width:60%}.skel .sl.w80{width:80%}.skel .sl.w40{width:40%}
+.skelrow{display:flex;gap:9px;align-items:center;padding:8px;border-radius:11px;animation:pulse 1.4s ease-in-out infinite}
+.skelrow .sl{flex:1;height:9px}
 /* ===== sub accordion ===== */
-.sub{border:1px solid var(--line);border-radius:13px;background:var(--card2);margin-bottom:9px;overflow:hidden}
-.sub.live{border-color:var(--ok);border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
-.shead{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:12px 13px;cursor:pointer;user-select:none}
+.sub{border:1px solid var(--line2);border-radius:14px;background:var(--card2);margin-bottom:9px;overflow:hidden;
+  opacity:0;transform:translateY(8px);animation:rise .45s ease forwards;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes rise{to{opacity:1;transform:none}}
+.sub.live{border-color:color-mix(in srgb,var(--ok) 45%,transparent)}
+.shead{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center;padding:12px 13px;cursor:pointer;user-select:none}
 .shead:hover{background:var(--card)}
 .sname{font-weight:800;font-size:13.5px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .smeta{font-size:10.5px;color:var(--faint);margin-top:2px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-.chev{width:28px;height:28px;border-radius:8px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--faint);transition:transform .2s}
-.sub.open .chev{transform:rotate(180deg)}
+.chev{width:30px;height:30px;border-radius:9px;background:var(--card);border:1px solid var(--line2);display:grid;place-items:center;color:var(--faint);transition:transform .25s,color .2s,border-color .2s}
+.sub.open .chev{transform:rotate(180deg);color:var(--acc);border-color:var(--acc-soft)}
 .chev svg{width:14px;height:14px}
 .sbody{display:none;border-top:1px solid var(--line2);padding:12px 13px;background:var(--card)}
 .sub.open .sbody{display:block}
 /* ===== config rows ===== */
-.crow{display:flex;gap:9px;align-items:center;padding:7px 8px;border-radius:9px;margin:1px 0;cursor:pointer;border:1px solid transparent}
+.crow{display:flex;gap:9px;align-items:center;padding:7px 8px;border-radius:10px;margin:1px 0;cursor:pointer;border:1px solid transparent;transition:background .15s}
 .crow:hover{background:var(--card2)}
-.crow.live{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 30%,transparent)}
+.crow.live{background:var(--ok-soft);border-color:color-mix(in srgb,var(--ok) 28%,transparent)}
 .crow .grow{flex:1;min-width:0}
 .crow .host{font-weight:700;font-size:12.5px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 .crow .pm{font-size:10.5px;color:var(--faint);margin-top:1px}
 .ping{direction:ltr;font-variant-numeric:tabular-nums;font-weight:900;font-size:12px;color:var(--gold);
-  background:var(--gold-soft);border-radius:7px;padding:2px 8px;flex:0 0 auto}
+  background:var(--gold-soft);border-radius:8px;padding:2px 8px;flex:0 0 auto}
 .ping.dead{color:var(--faint);background:var(--line2)}
 .dotst{width:9px;height:9px;border-radius:50%;flex:0 0 auto;background:var(--faint)}
 .dotst.test{background:var(--gold)}
-.dotst.ok{background:var(--ok)}
+.dotst.ok{background:var(--ok);box-shadow:0 0 8px var(--ok)}
 .dotst.fail{background:var(--line)}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:0 0 auto;cursor:pointer}
+/* ===== progress ===== */
+.prog{display:none;margin-top:12px}
+.prog.on{display:block}
+.ptrack{height:6px;background:var(--line2);border-radius:99px;overflow:hidden}
+.pfill{height:100%;width:0%;background:linear-gradient(90deg,var(--acc),var(--acc2));border-radius:99px;transition:width .3s}
+.plbl{display:flex;justify-content:space-between;font-size:11.5px;color:var(--mut);margin-top:5px}
+/* ===== filter chips ===== */
 .osrow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
-.osb{border:1px solid var(--line);background:var(--card2);color:var(--mut);border-radius:99px;padding:6px 14px;
-  font-size:12px;font-weight:800;cursor:pointer;min-height:38px;display:inline-flex;align-items:center;gap:6px}
-.osb.on{background:var(--acc);border-color:var(--acc);color:#fff}
-/* ===== apps ===== */
-.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
-.app{border:1px solid var(--line);border-radius:13px;background:var(--card2);padding:13px;
-  transition:transform .15s,box-shadow .2s,border-color .2s}
-.app:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 40%,var(--line));
-  box-shadow:0 10px 26px rgba(0,0,0,.18)}
-.app h4{margin:0 0 2px;font-size:13.5px;font-weight:900;display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.app .d{font-size:11px;color:var(--mut);line-height:1.9;margin:5px 0 9px}
+.osb{border:1px solid var(--line2);background:var(--card2);color:var(--mut);border-radius:99px;padding:7px 15px;
+  font-size:12px;font-weight:800;cursor:pointer;min-height:38px;display:inline-flex;align-items:center;gap:6px;
+  transition:all .18s}
+.osb:hover{border-color:var(--acc);color:var(--acc)}
+.osb.on{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 6px 16px var(--acc-soft)}
+/* ===== apps v5 ===== */
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:11px}
+.app{border:1px solid var(--line2);border-radius:15px;background:var(--card2);padding:14px;
+  opacity:0;transform:translateY(8px);animation:rise .4s ease forwards;animation-delay:calc(var(--i,0)*45ms);
+  transition:transform .18s,box-shadow .22s,border-color .22s}
+.app:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 12px 30px var(--acc-soft)}
+.app .ah{display:flex;gap:9px;align-items:center;margin-bottom:7px}
+.app .aic{width:34px;height:34px;border-radius:10px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;flex:0 0 auto}
+.app .aic svg{width:17px;height:17px}
+.app h4{margin:0;font-size:13.5px;font-weight:900}
+.app .d{font-size:11px;color:var(--mut);line-height:1.85;margin:5px 0 4px}
+.app .use{font-size:10.5px;color:var(--faint);margin-bottom:9px}
 .app .acts{display:flex;gap:6px;flex-wrap:wrap}
-.btn.ghost{background:transparent;border-color:var(--line2);color:var(--mut)}
-.btn.ghost:hover{border-color:var(--acc);color:var(--acc)}
-.pillp{font-size:9.5px;font-weight:900;border-radius:6px;padding:1px 7px}
-.pillp.a{background:var(--ok-soft);color:var(--ok)}
-.pillp.w{background:var(--acc-soft);color:var(--acc)}
-.pillp.m{background:var(--gold-soft);color:var(--gold)}
-.pillp.l{background:var(--line2);color:var(--mut)}
-.pillp.i{background:var(--acc-soft);color:var(--acc)}
+.pillp{font-size:9.5px;font-weight:900;border-radius:6px;padding:1px 8px;background:var(--line2);color:var(--mut)}
+.pillp.hl{background:var(--acc-soft);color:var(--acc)}
+/* ===== help cards v5 ===== */
+.hcard{border:1px solid var(--line2);border-radius:14px;background:var(--card2);padding:13px 14px;margin-bottom:9px;
+  opacity:0;transform:translateY(8px);animation:rise .4s ease forwards;animation-delay:calc(var(--i,0)*50ms)}
+.hcard .hh{display:flex;gap:9px;align-items:center;margin-bottom:8px}
+.hcard .hic{width:30px;height:30px;border-radius:9px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center;flex:0 0 auto}
+.hcard .hic svg{width:15px;height:15px}
+.hcard .hh b{font-size:13.5px;font-weight:900}
+.hrow{display:flex;gap:8px;align-items:flex-start;padding:4px 0;font-size:12px;color:var(--mut);line-height:1.85}
+.hrow svg{width:13px;height:13px;flex:0 0 auto;margin-top:5px;color:var(--faint)}
+.hrow .hl{flex:0 0 auto;font-weight:900;color:var(--ink);min-width:58px}
+.hrow .k{color:var(--acc);font-weight:700}
+/* ===== proxy ===== */
+.pcard{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line2);
+  border-radius:13px;background:var(--card2);padding:12px 13px;margin-bottom:8px;
+  opacity:0;transform:translateY(8px);animation:rise .4s ease forwards}
+.pcard.live{border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
+.pcard .acts{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:480px){.pcard{grid-template-columns:1fr}.pcard .acts{justify-content:flex-start}}
+/* ===== feed ===== */
+.feedrow{display:flex;gap:8px;align-items:center;padding:8px 9px;border:1px solid var(--line2);
+  border-radius:11px;margin-bottom:6px;background:var(--card2);opacity:0;transform:translateY(6px);animation:rise .4s ease forwards}
+.feedrow .grow{flex:1;min-width:0}
+/* ===== about v5 ===== */
+.about{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.avatar{width:66px;height:66px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#4f46e5);
+  display:grid;place-items:center;font-weight:900;font-size:24px;color:#fff;box-shadow:0 10px 26px var(--acc-soft)}
+.about .ameta{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.alink{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line2);background:var(--card2);
+  border-radius:11px;padding:7px 13px;font-size:12px;font-weight:700;color:var(--ink);text-decoration:none;
+  transition:border-color .15s,box-shadow .2s,transform .1s}
+.alink:hover{border-color:var(--acc);box-shadow:0 4px 16px var(--acc-soft);transform:translateY(-1px)}
+.alink svg{width:15px;height:15px;color:var(--acc)}
+@media (max-width:480px){.about{grid-template-columns:1fr}.avatar{width:56px;height:56px;font-size:20px}}
 /* ===== modal ===== */
-.mback{position:fixed;inset:0;z-index:80;background:rgba(8,9,12,.62);display:none;align-items:flex-start;
-  justify-content:center;padding:20px 14px;overflow-y:auto}
+.mback{position:fixed;inset:0;z-index:80;background:rgba(10,11,18,.66);backdrop-filter:blur(3px);display:none;
+  align-items:flex-start;justify-content:center;padding:20px 14px;overflow-y:auto}
 .mback.on{display:flex}
-.mcard{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 60px rgba(0,0,0,.45);
-  width:100%;max-width:540px;overflow:hidden}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 24px 70px rgba(0,0,0,.5);
+  width:100%;max-width:540px;overflow:hidden;animation:rise .22s ease}
 .mhead{padding:15px 16px 11px;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;align-items:center;gap:10px}
 .mhead h3{margin:0;font-size:14.5px;font-weight:900}
 .mhead p{margin:2px 0 0;font-size:11px;color:var(--mut)}
 .mrows{max-height:320px;overflow-y:auto;padding:6px 12px}
-.mrow{display:flex;gap:9px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line2);cursor:pointer;border-radius:8px}
+.mrow{display:flex;gap:9px;align-items:center;padding:8px 6px;border-bottom:1px solid var(--line2);cursor:pointer;border-radius:9px;transition:background .12s}
 .mrow:hover{background:var(--card2)}
 .mrow:last-child{border-bottom:0}
 .mrow .grow{flex:1;min-width:0}
 .mrow .host{font-weight:800;font-size:12.5px;direction:ltr;text-align:right;font-variant-numeric:tabular-nums}
 .mrow .pm{font-size:10px;color:var(--faint)}
-.rank{width:24px;height:24px;border-radius:7px;background:var(--acc-soft);color:var(--acc);
+.rank{width:24px;height:24px;border-radius:8px;background:var(--acc-soft);color:var(--acc);
   display:grid;place-items:center;font-size:11px;font-weight:900;flex:0 0 auto}
 .mfoot{display:flex;gap:7px;flex-wrap:wrap;padding:12px;border-top:1px solid var(--line2)}
 /* ===== toast ===== */
-.toast{position:fixed;right:14px;left:14px;bottom:82px;z-index:90;background:var(--ink);color:var(--bg);
-  border-radius:12px;padding:12px 14px;font-size:12.5px;line-height:1.9;max-width:820px;margin:0 auto;
-  opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast{position:fixed;right:14px;left:14px;bottom:92px;z-index:90;background:var(--ink);color:var(--bg);
+  border-radius:14px;padding:12px 14px;font-size:12.5px;line-height:1.9;max-width:820px;margin:0 auto;
+  opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s;pointer-events:none;
+  box-shadow:0 12px 34px rgba(0,0,0,.4)}
 .toast.on{opacity:1;transform:none;pointer-events:auto}
-.toast b{color:var(--gold)}
-/* ===== bottom nav: floating pill with blur ===== */
+.toast b{color:var(--acc2)}
+/* ===== floating nav (screenshot style) ===== */
 .bnav{position:fixed;right:0;left:0;bottom:0;z-index:70;display:flex;justify-content:center;
-  padding:0 10px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
-.bnin{max-width:560px;width:auto;display:flex;gap:4px;padding:7px;border-radius:999px;pointer-events:auto;
-  background:color-mix(in srgb,var(--topbg) 82%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
-  border:1px solid var(--line);box-shadow:0 12px 34px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.2)}
-.bnav button{flex:1;min-width:0;border:0;background:transparent;color:var(--faint);border-radius:999px;padding:8px 6px;
-  font-size:10px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;
-  font-family:inherit;transition:color .15s,background .2s}
+  padding:0 12px calc(12px + env(safe-area-inset-bottom));pointer-events:none}
+.bnin{pointer-events:auto;display:flex;gap:4px;padding:7px;border-radius:20px;max-width:560px;width:100%;
+  background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--line);box-shadow:0 16px 44px rgba(0,0,0,.28)}
+.bnav button{flex:1;min-width:0;border:0;background:transparent;color:var(--faint);border-radius:14px;padding:8px 4px 6px;
+  font-size:10px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:54px;
+  font-family:inherit;transition:color .18s,background .22s,transform .18s}
 .bnav button svg{width:20px;height:20px}
-.bnav button.on{color:var(--acc);background:var(--acc-soft)}
-/* ===== fade/stagger animations ===== */
-@keyframes fadein{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.sub{animation:fadein .45s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0)*45ms)}
-.card{animation:fadein .4s cubic-bezier(.2,.7,.3,1) both}
-.app,.acc,.pcard{animation:fadein .4s cubic-bezier(.2,.7,.3,1) both;animation-delay:calc(var(--i,0)*40ms)}
-.mback.on .mcard{animation:fadein .25s cubic-bezier(.2,.7,.3,1)}
-/* ===== about card ===== */
-.about{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
-.avatar{width:64px;height:64px;border-radius:50%;background:var(--card2);border:2px solid var(--acc);
-  display:grid;place-items:center;font-weight:900;font-size:22px;color:var(--acc);
-  box-shadow:0 6px 18px var(--acc-soft)}
-.about .ameta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.alink{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card2);
-  border-radius:10px;padding:7px 12px;font-size:12px;font-weight:700;color:var(--ink);text-decoration:none;
-  transition:border-color .15s,box-shadow .2s}
-.alink:hover{border-color:var(--acc);box-shadow:0 4px 14px var(--acc-soft)}
-.alink svg{width:15px;height:15px;color:var(--acc)}
-@media (max-width:480px){.about{grid-template-columns:1fr}.avatar{width:54px;height:54px;font-size:19px}}
-@media (max-width:480px){.pcard{grid-template-columns:1fr}.pcard .acts{justify-content:flex-start}}
-/* ===== help cards ===== */
-.hcard{border:1px solid var(--line);border-radius:13px;background:var(--card2);padding:13px 14px;margin-bottom:9px}
-.hcard .hh{display:flex;gap:9px;align-items:center;margin-bottom:9px}
-.hcard .hh svg{width:18px;height:18px;color:var(--acc);flex:0 0 auto}
-.hcard .hh b{font-size:13.5px;font-weight:900}
-.hcard .hh .pillp{margin-inline-start:4px}
-.hrow{display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-size:12px;color:var(--mut);line-height:1.9}
-.hrow svg{width:14px;height:14px;flex:0 0 auto;margin-top:4px;color:var(--faint)}
-.hrow .hl{flex:0 0 auto;font-weight:900;color:var(--ink);min-width:56px}
-.hrow .k{color:var(--gold);font-weight:700}
-/* ===== feed ===== */
-.feedrow{display:flex;gap:8px;align-items:center;padding:7px 8px;border:1px solid var(--line2);
-  border-radius:10px;margin-bottom:6px;background:var(--card2);animation:fadein .4s both}
-.feedrow .grow{flex:1;min-width:0}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.acc{border:1px solid var(--line2);border-radius:11px;margin-bottom:8px;background:var(--card2);overflow:hidden}
-.acc summary{cursor:pointer;list-style:none;padding:11px 13px;font-weight:800;font-size:13px;display:flex;
-  justify-content:space-between;align-items:center;gap:9px}
-.acc summary::-webkit-details-marker{display:none}
-.acc summary::after{content:"";width:10px;height:10px;flex:0 0 auto;border-left:2px solid var(--faint);
-  border-bottom:2px solid var(--faint);transform:rotate(-45deg);transition:transform .2s}
-.acc[open] summary::after{transform:rotate(45deg)}
-.acc .ain{padding:2px 13px 13px;font-size:12.5px;color:var(--mut);line-height:2}
-.acc .ain b{color:var(--ink)}
-.acc .ain .k{color:var(--gold);font-weight:700}
-.acc .aic{display:flex;gap:8px;align-items:center}
-.acc .aic svg{width:16px;height:16px;color:var(--acc)}
-/* ===== proxy ===== */
-.pcard{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;border:1px solid var(--line);
-  border-radius:11px;background:var(--card2);padding:12px 13px;margin-bottom:8px}
-.pcard.live{border-color:color-mix(in srgb,var(--ok) 40%,transparent)}
-.pcard .acts{display:flex;gap:6px;flex-wrap:wrap}
-@media (max-width:480px){.pcard{grid-template-columns:1fr}.pcard .acts{justify-content:flex-start}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.bnav button:hover{color:var(--mut);background:var(--card2)}
+.bnav button.on{color:#fff;background:linear-gradient(135deg,var(--acc),#4f46e5);
+  box-shadow:0 8px 20px var(--acc-soft);transform:translateY(-1px)}
+@media (max-width:420px){.bnav button{font-size:9px}}
+/* ===== misc ===== */
+.sel{appearance:none;-webkit-appearance:none;font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);
+  background:var(--card2) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="%23888" stroke-width="3" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>') no-repeat;
+  background-position:left 12px center;background-size:12px;border:1px solid var(--line);border-radius:12px;
+  padding:10px 14px 10px 34px;min-height:44px;cursor:pointer}
+.fadeio{opacity:0;transform:translateY(10px);transition:opacity .5s ease,transform .5s ease}
+.fadeio.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.sub,.app,.hcard,.pcard,.feedrow,.hero,.card{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<canvas id="scene"></canvas>
+<div class="orb a"></div><div class="orb b"></div>
+
 <div class="top"><div class="tin">
   <div class="logo">V</div>
   <div class="tit"><h1 data-i="t1">V2Ray Config</h1><p data-i="t2">تست زنده، انتخاب و کپی بهترین کانفیگ‌ها</p></div>
   <span class="chip acc" id="liveChip"><span class="dot"></span><span data-i="t3">در حال لود…</span></span>
   <div class="tctl">
     <button class="iconbtn langbtn" id="langBtn" title="Language"><span data-i="t4">FA</span></button>
-    <button class="iconbtn" id="themeBtn" title="تم"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+    <button class="iconbtn" id="themeBtn" title="theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
   </div>
 </div></div>
 
@@ -248,7 +265,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:0 0 aut
   <!-- ===== HOME ===== -->
   <section id="sec-home">
     <div class="hero" id="hero">
-      <div class="hgrid">
+      <div class="hg">
         <div class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
         <div>
           <h3 data-i="h1">به V2Ray Config خوش اومدی</h3>
@@ -258,6 +275,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:0 0 aut
             <span class="st"><b>۲</b><span data-i="h4">انتخاب سبز‌ها</span></span>
             <span class="st"><b>۳</b><span data-i="h5">کپی و ایمپورت</span></span>
           </div>
+          <div class="hcta"><button class="btn primary sm" id="heroGo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><span data-i="h6">شروع تست زنده</span></button></div>
         </div>
       </div>
       <button class="iconbtn hx" id="heroX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
@@ -279,8 +297,8 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:0 0 aut
 
     <div class="card" id="feedCard">
       <h2 data-i="f1">فید زنده (کانال‌ها و سابات)</h2>
-      <p class="hint" data-i="f2">جدیدترین کانفیگ‌هایی که از منابع آنلاین استخراج شده — هر ۲۵ دقیقه تازه می‌شه</p>
-      <div id="feedList" style="margin-top:10px"><p class="hint dim" data-i="f3">هنوز فیدی نیست — به‌زودی فعال می‌شه.</p></div>
+      <p class="hint" data-i="f2">جدیدترین کانفیگ‌هایی که از منابع آنلاین استخراج شده</p>
+      <div id="feedList" style="margin-top:10px"><p class="hint dim" data-i="f3">هنوز فیدی نیست.</p></div>
     </div>
   </section>
 
@@ -288,7 +306,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:0 0 aut
   <section id="sec-help" style="display:none">
     <div class="card">
       <h2 data-i="p1">راهنمای نصب و استفاده</h2>
-      <p class="hint" data-i="p2">هر کلاینت یک کارت دارد: نصب، ایمپورت، تست و پراکسی تلگرام — بدون دیوار متن</p>
+      <p class="hint" data-i="p2">هر کلاینت یک کارت دارد: نصب، ایمپورت، تست، پراکسی تلگرام</p>
       <div style="margin-top:12px" id="helpList"></div>
     </div>
   </section>
@@ -306,7 +324,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:0 0 aut
         <button class="osb" data-os="mac">macOS</button>
         <button class="osb" data-os="linux">Linux</button>
       </div>
-      <div class="apps" id="appsGrid" style="margin-top:10px"></div>
+      <div class="apps" id="appsGrid" style="margin-top:6px"></div>
     </div>
   </section>
 
@@ -324,6 +342,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:0 0 aut
       </div>
     </div>
   </section>
+
   <!-- ===== ABOUT ===== -->
   <section id="sec-about" style="display:none">
     <div class="card">
@@ -336,7 +355,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:0 0 aut
         </div>
       </div>
       <div style="margin-top:14px">
-        <h2 style="font-size:13px;margin-bottom:6px" data-i="o3">علاقه‌مندی‌ها</h2>
+        <h2 style="font-size:13px;margin-bottom:6px" data-i="o3">چیزایی که روش کار می‌کنم</h2>
         <div class="ameta" id="aboutTags"></div>
       </div>
       <p class="hint dim" style="margin-top:12px" data-i="o4">تلفیق داده‌ی زنده از منابع عمومی + ابزار تست مرورگری · ساخته‌شده برای استفاده‌ی شخصی</p>
@@ -363,7 +382,7 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:0 0 aut
 
 <div class="toast" id="toast"></div>
 
-<!-- ===== bottom nav ===== -->
+<!-- ===== floating nav ===== -->
 <div class="bnav"><div class="bnin">
   <button data-g="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><span class="lbl" data-i="n1">تست و انتخاب</span></button>
   <button data-g="help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.8.5-1 .9-1 1.7M12 17h.01"/></svg><span class="lbl" data-i="n2">راهنما</span></button>
@@ -374,97 +393,83 @@ input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);flex:0 0 aut
 <script>
 (function(){
 "use strict";
-/* ===== i18n (chrome strings) ===== */
+/* ===== i18n ===== */
 var I18N={
  fa:{t1:"V2Ray Config",t2:"تست زنده، انتخاب و کپی بهترین کانفیگ‌ها",t3:"در حال لود…",t4:"FA",
   h1:"به V2Ray Config خوش اومدی",h2:"تو ۳ قدم به کانفیگ زنده می‌رسی: یک ساب رو باز کن، «تست» رو بزن، سبز‌ها رو کپی کن و توی کلاینتت ایمپورت کن.",
-  h3:"تست زنده",h4:"انتخاب سبز‌ها",h5:"کپی و ایمپورت",
+  h3:"تست زنده",h4:"انتخاب سبز‌ها",h5:"کپی و ایمپورت",h6:"شروع تست زنده",
   s1:"سابسکریپشن‌ها",s2:"روی هر ساب بزن تا کانفیگ‌هاش باز بشه · «تست» نمونه‌ای از سرورهاش رو پینگ می‌کنه و زنده‌ها سبز می‌شن",
   s3:"تست زنده‌ی همه‌ی سابات",
-  p1:"راهنمای نصب و استفاده",p2:"هر کلاینت رو باز کن: نصب، ایمپورت این کانفیگ‌ها، تست سرعت، و پراکسی برای تلگرام",
+  p1:"راهنمای نصب و استفاده",p2:"هر کلاینت یک کارت دارد: نصب، ایمپورت، تست، پراکسی تلگرام",
   a1:"دانلود کلاینت‌ها",a2:"لینک مستقیم از گیت‌هاب / فروشگاه رسمی — کلیک = دانلود",a3:"همه",
   x1:"پراکسی برای تلگرام",x2:"یک کانفیگ زنده را انتخاب کن · «ارسال به تلگرام» تنظیمات Socks5 را به‌صورت مستقیم به تلگرام می‌فرستد",
   x3:"پراکسی تلگرام از طریق <b>کلاینت محلی</b> (Hiddify یا v2rayN روی همون دستگاه) کار می‌کند:\n  ۱) کانفیگ را ایمپورت و فعال کن (پورت محلی ۱۰۸۰) · ۲) «کپی تنظیمات» → تلگرام → Settings → Proxy → Socks5.",
   m1:"بهترین کانفیگ‌های زنده",m2:"کلیک روی هر ردیف = کپی · چک‌باکس = کپی چندتایی",m3:"کپی ۱۰ برتر",m4:"کپی همه‌ی زنده‌ها",m5:"ارسال به اپ",m6:"بستن",
-  n1:"تست و انتخاب",n2:"راهنما",n3:"اپ‌ها",n4:"پراکسی تلگرام",
+  n1:"تست و انتخاب",n2:"راهنما",n3:"اپ‌ها",n4:"پراکسی تلگرام",n5:"درباره",
+  o1:"دسترسی به من",o2:"سازنده‌ی این صفحه و آرشیو کانفیگ‌ها. اگه پیشنهاد، باگ یا کانفیگ خوب داری، پیام بده.",
+  o3:"چیزایی که روش کار می‌کنم",o4:"تلفیق داده‌ی زنده از منابع عمومی + ابزار تست مرورگری · ساخته‌شده برای استفاده‌ی شخصی",
+  f1:"فید زنده (کانال‌ها و سابات)",f2:"جدیدترین کانفیگ‌هایی که از منابع آنلاین استخراج شده",
+  f3:"هنوز فیدی نیست.",fnew:"جدید",flast:"آخرین بروزرسانی",
   ready:"آماده",done:"انجام شد",pinging:"پینگ {n} نمونه…",live:"زنده · {n} کانفیگ",
-  sublive:"{n} زنده از {m} سرور",ready2:"آماده",timeout:"تایم‌اوت",cors:"دسترسی ندارد (CORS)",corsNote:"از مرورگر نمی‌شه تستش کرد — URL رو مستقیم توی کلاینتت ایمپورت کن.",
-  masked:"ساب اختصاصی (توکن ماسک)",maskedNote:"توکن خصوصی — مستقیم توی کلاینت ایمپورت کن",maskedToast:"این ساب توکن خصوصی داره — URL کامل رو از پنل اشتراکت بده و مستقیم توی کلاینت ایمپورت کن.",
+  sublive:"{n} زنده از {m} سرور",timeout:"تایم‌اوت",cors:"دسترسی ندارد (CORS)",
+  corsNote:"از مرورگر نمی‌شه تستش کرد — URL رو مستقیم توی کلاینتت ایمپورت کن.",
+  masked:"ساب اختصاصی (توکن ماسک)",maskedNote:"توکن خصوصی — مستقیم توی کلاینت ایمپورت کن",
+  maskedToast:"این ساب توکن خصوصی داره — URL کامل رو از پنل اشتراکت بده و مستقیم توی کلاینت ایمپورت کن.",
   load:"در حال کشیدن لینک‌ها…",noLive:"از این نمونه‌ای زنده نبود — سبز‌ها ممکنه توی ساب‌های دیگه باشن؛ «تست همه سابات» رو بزن.",
   noLiveAll:"نمونه‌ای زنده نیافت — دوباره امتحان کن یا با test.py روی کامپیوتر تست دقیق بزن.",
-  copied:"کپی شد ✔ — حالا توی کلاینت: Import → From clipboard (هر خط یک کانفیگ، همه باهم)",
+  copied:"کپی شد — حالا توی کلاینت: Import → From clipboard (هر خط یک کانفیگ)",
   copyHint:"اول یک کانفیگ زنده رو تست و انتخاب کن",
+  open:"باز کردن",copysub:"کپی URL سابسکریپشن",
+  subcopied:"URL سابسکریپشن کپی شد — توی کلاینت: Import → URL / Subscription",
   tg:"تلگرام باز شد — اگه نبود: telegram.org/downloads",share:"به اشتراک‌گذاری فرستاده شد — اپ هدف (V2rayNG/Hiddify/تلگرام) رو انتخاب کن",
-  proxyHint:"هنوز کانفیگ زنده‌ای تست نشده — اول یک ساب رو تست کن؛ بعد اینجا تنظیمات سبز می‌شوند.",
-  test:"تست",subn:"ساب {n}",testall:"تست همه‌ی این ساب",
+  proxyHint:"هنوز کانفیگ زنده‌ای تست نشده — اول یک ساب رو باز و تست کن؛ بعد اینجا تنظیمات سبز می‌شوند.",
+  test:"تست",subn:"ساب {n}",testall:"تست نمونه‌های این ساب",
   samp15:"نمونه ۱۵",samp30:"نمونه ۳۰",samp60:"نمونه ۶۰",sampAll:"همه",
   probeNote:"پینگ مرورگری = DNS + رسیدگی پورت (۴۴۳/۸۰)",
   copyLive:"کپی زنده‌های این ساب",shareApp:"ارسال به اپ",more:"{n} تای دیگه",na:"بازرسی نشد",liveok:"زنده",
-  n5:"درباره",
-  o1:"دسترسی به من",o2:"سازنده‌ی این صفحه و آرشیو کانفیگ‌ها. اگه پیشنهاد، باگ یا کانفیگ خوب داری، پیام بده.",
-  o3:"علاقه‌مندی‌ها",o4:"تلفیق داده‌ی زنده از منابع عمومی + ابزار تست مرورگری · ساخته‌شده برای استفاده‌ی شخصی",
-  f1:"فید زنده (کانال‌ها و سابات)",f2:"جدیدترین کانفیگ‌هایی که از منابع آنلاین استخراج شده — هر ۲۵ دقیقه تازه می‌شه",
-  f3:"هنوز فیدی نیست — به‌زودی فعال می‌شه.",fsrc:"منبع",fnew:"جدید",
+  ghLabel:"گیت‌هاب",tgLabel:"تلگرام",tgUser:"skydencer",
   hInstall:"نصب",hImport:"ایمپورت",hTest:"تست",hTg:"پراکسی تلگرام",
-  tl:"تلگرام",gh:"گیت‌هاب",ghu:"GitHub",tg:"Telegram",tgHint:"برای تماس و پیشنهاد"},
+  i1:"ایجنت‌سازی AI و اتوماسیون پژوهش",i2:"ابزارهای پروکسی و V2Ray",i3:"NLP فارسی (املا و زیرنویس)",
+  i4:"ابزارهای کدنویسی و CLI",i5:"وب‌اپ (Vue / Angular)",i6:"مدیریت دانش (Obsidian)"},
  en:{t1:"V2Ray Config",t2:"Live test, pick & copy the best configs",t3:"Loading…",t4:"EN",
   h1:"Welcome to V2Ray Config",h2:"3 steps to a live config: open a sub, press Test, copy the green ones and import in your client.",
-  h3:"Live test",h4:"Pick the greens",h5:"Copy & import",
+  h3:"Live test",h4:"Pick the greens",h5:"Copy & import",h6:"Start live test",
   s1:"Subscriptions",s2:"Tap a sub to open its configs · “Test” pings a sample of its servers; live ones turn green",
   s3:"Live-test all subs",
-  p1:"Install & use guide",p2:"Open each client: install, import these configs, latency test, Telegram proxy",
+  p1:"Install & use guide",p2:"Each client has a card: install, import, test, Telegram proxy",
   a1:"Download clients",a2:"Direct links from GitHub / official stores — click = download",a3:"All",
   x1:"Telegram proxy",x2:"Pick a live config · “Send to Telegram” delivers the Socks5 settings directly",
   x3:"Telegram proxy works through a <b>local client</b> (Hiddify or v2rayN on the same device):\n  1) import & enable a config (local port 1080) · 2) “Copy settings” → Telegram → Settings → Proxy → Socks5.",
   m1:"Best live configs",m2:"Row click = copy · checkbox = multi-copy",m3:"Copy top 10",m4:"Copy all live",m5:"Send to app",m6:"Close",
-  n1:"Test & pick",n2:"Help",n3:"Apps",n4:"TG proxy",
+  n1:"Test & pick",n2:"Help",n3:"Apps",n4:"TG proxy",n5:"About",
+  o1:"Reach me",o2:"Builder of this page and config archive. Got a suggestion, bug, or a good config? Drop me a message.",
+  o3:"What I work on",o4:"Blending live data from public sources + in-browser testing · built for personal use",
+  f1:"Live feed (channels & subs)",f2:"Latest configs scraped from online sources",
+  f3:"No feed yet.",fnew:"new",flast:"Last updated",
   ready:"Ready",done:"Done",pinging:"Pinging {n} samples…",live:"Live · {n} configs",
-  sublive:"{n} live of {m} servers",ready2:"Ready",timeout:"Timeout",cors:"No access (CORS)",corsNote:"Can't test from browser — import the URL directly in your client.",
-  masked:"Private sub (masked token)",maskedNote:"Private token — import directly in your client",maskedToast:"This sub has a private token — take the full URL from your sub panel and import it in the client.",
+  sublive:"{n} live of {m} servers",timeout:"Timeout",cors:"No access (CORS)",
+  corsNote:"Can't test from browser — import the URL directly in your client.",
+  masked:"Private sub (masked token)",maskedNote:"Private token — import directly in your client",
+  maskedToast:"This sub has a private token — take the full URL from your sub panel and import it in the client.",
   load:"Fetching links…",noLive:"No live ones in this sample — greens may live in other subs; try “Test all subs”.",
   noLiveAll:"No live samples found — retry, or run a full test on PC with test.py.",
-  copied:"Copied ✔ — now in your client: Import → From clipboard (each line = one config)",
+  copied:"Copied — now in your client: Import → From clipboard (each line = one config)",
   copyHint:"Test & pick a live config first",
+  open:"Open",copysub:"Copy subscription URL",
+  subcopied:"Subscription URL copied — in your client: Import → URL / Subscription",
   tg:"Telegram opened — if not: telegram.org/downloads",share:"Sent to share sheet — pick the target app (V2rayNG/Hiddify/Telegram)",
-  proxyHint:"No live config tested yet — test a sub first; settings will light up here.",
-  test:"Test",subn:"Sub {n}",testall:"Test all of this sub",
+  proxyHint:"No live config tested yet — open & test a sub first; settings will light up here.",
+  test:"Test",subn:"Sub {n}",testall:"Test samples of this sub",
   samp15:"Sample 15",samp30:"Sample 30",samp60:"Sample 60",sampAll:"All",
   probeNote:"Browser ping = DNS + port reachability (443/80)",
   copyLive:"Copy this sub's live",shareApp:"Send to app",more:"{n} more",na:"n/a",liveok:"Live",
-  n5:"About",
-  o1:"Reach me",o2:"Builder of this page and config archive. Got a suggestion, bug, or a good config? Drop me a message.",
-  o3:"Interests",o4:"Blending live data from public sources + in-browser testing · built for personal use",
-  f1:"Live feed (channels & subs)",f2:"Latest configs scraped from online sources — refreshed every 25 minutes",
-  f3:"No feed yet — coming soon.",fsrc:"source",fnew:"new",
-  hInstall:"Install",hImport:"Import",hTest:"Test",hTg:"Telegram proxy",
-  tl:"Telegram",gh:"GitHub",ghu:"GitHub",tg:"Telegram",tgHint:"For contact & suggestions"},
+  ghLabel:"GitHub",tgLabel:"Telegram",tgUser:"skydencer",
+  hInstall:"Install",hImport:"Import",hTest:"Test",hTg:"TG proxy",
+  i1:"AI agents & research automation",i2:"Proxy tools & V2Ray",i3:"Persian NLP (spelling & subtitles)",
+  i4:"Coding tools & CLI",i5:"Web apps (Vue / Angular)",i6:"Knowledge management (Obsidian)"}
 };
-var _autoLang=((navigator.languages&&navigator.languages[0])||navigator.language||"en").toLowerCase();
-var LANG=localStorage.getItem("v2cfg_lang")||(_autoLang.indexOf("fa")===0?"fa":"en");
+var LANG=localStorage.getItem("v2cfg_lang")||(((navigator.languages&&navigator.languages[0])||navigator.language||"en").indexOf("fa")===0?"fa":"en");
 function T(k,p){var s=(I18N[LANG]&&I18N[LANG][k])||I18N.fa[k]||"";if(p)s=s.replace(/\{(\w)\}/g,function(_,w){return p[w];});return s;}
-function applyI18n(){
-  document.documentElement.lang=LANG;
-  document.documentElement.dir=(LANG==="fa"?"rtl":"ltr");
-  document.querySelectorAll("[data-i]").forEach(function(el){
-    var v=T(el.dataset.i);if(v!=null)el.innerHTML=v;
-  });
-  document.title=T("t1");
-  $("langBtn").querySelector("span").textContent=(LANG==="fa"?"FA":"EN");
-  renderSubs(true);renderApps();renderProxy();renderHelp();renderAbout();
-}
-$("langBtn").onclick=function(){LANG=(LANG==="fa"?"en":"fa");localStorage.setItem("v2cfg_lang",LANG);applyI18n();};
-/* ===== theme ===== */
-var THEME=localStorage.getItem("v2cfg_theme")||"dark";
-function applyTheme(){$("themeBtn").innerHTML=(THEME==="dark")
-  ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
-  :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
-}
-$("themeBtn").onclick=function(){THEME=(THEME==="dark"?"light":"dark");localStorage.setItem("v2cfg_theme",THEME);
-  document.documentElement.dataset.theme=THEME;applyTheme();};
-document.documentElement.dataset.theme=THEME;applyTheme();
-/* ===== hero ===== */
-if(localStorage.getItem("v2cfg_hero")==="1")$("hero").style.display="none";
-$("heroX").onclick=function(){localStorage.setItem("v2cfg_hero","1");$("hero").style.display="none";};
 /* ===== state & utils ===== */
 var S={subs:[],meta:[],repoLinks:[],sub:{},sel:new Set(),modalPool:[]};
 function $(id){return document.getElementById(id);}
@@ -479,9 +484,15 @@ function copyText(text){
   function fb(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
     document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand("copy");ok();}catch(e){alert("Copy failed — select the text manually");}document.body.removeChild(ta);}
 }
+function copySubUrl(url){
+  var ok=function(){toast("<b>"+T("subcopied")+"</b>");};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(url).then(ok).catch(function(){fb();});else fb();
+  function fb(){var ta=document.createElement("textarea");ta.value=url;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand("copy");ok();}catch(e){alert("Copy failed");}document.body.removeChild(ta);}
+}
 function copyLinks(ls){if(!ls||!ls.length){toast(T("copyHint"));return;}copyText(ls.join("\n"));}
 function shareLinks(ls){
-  var text=ls.map(function(l){return l;}).join("\n");
+  var text=ls.join("\n");
   if(navigator.share){navigator.share({title:"V2Ray Config",text:text}).then(function(){toast(T("share"))}).catch(function(){});}
   else{copyLinks(ls);}
 }
@@ -544,7 +555,7 @@ function probeBatch(items,onEach,onAll){
         if(rs[1]!=null){e.status="ok";e.ms=rs[1];}
         else if(e.ep.p!==443&&e.ep.p!==80){e.status="na";}
         else{e.status="dead";}
-        if(onEach)onEach(e,finished,q.length+running);
+        if(onEach)onEach(e,finished);
         refreshRow(e);
         finishOne();
       });
@@ -552,6 +563,70 @@ function probeBatch(items,onEach,onAll){
   }
   run();
 }
+/* ===== background particle scene (three.js-flavoured, lightweight) ===== */
+(function(){
+  var cv=$("scene");if(!cv)return;
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ctx=cv.getContext("2d"),W,H,pts=[];
+  function resize(){
+    W=cv.width=innerWidth;H=cv.height=innerHeight;
+    var n=Math.min(90,Math.floor(W*H/16000));
+    pts=[];for(var i=0;i<n;i++)pts.push({
+      x:Math.random()*W,y:Math.random()*H,
+      vx:(Math.random()-.5)*.22,vy:(Math.random()-.5)*.22,
+      r:Math.random()*1.6+.6,o:Math.random()*.35+.12,
+      tw:Math.random()*Math.PI*2
+    });
+  }
+  function accent(){
+    return document.documentElement.dataset.theme==="dark"?"139,92,246":"109,77,246";
+  }
+  function tick(t){
+    ctx.clearRect(0,0,W,H);
+    var col=accent();
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];
+      if(!reduced){p.x+=p.vx;p.y+=p.vy;
+        if(p.x<-10)p.x=W+10;if(p.x>W+10)p.x=-10;if(p.y<-10)p.y=H+10;if(p.y>H+10)p.y=-10;}
+      var o=p.o*(0.75+0.25*Math.sin(t/900+p.tw));
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);
+      ctx.fillStyle="rgba("+col+","+o+")";ctx.fill();
+    }
+    if(!reduced)requestAnimationFrame(tick);
+  }
+  resize();addEventListener("resize",resize,{passive:true});
+  requestAnimationFrame(tick);
+})();
+/* ===== fade-in on scroll ===== */
+if(window.IntersectionObserver){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.08});
+  setTimeout(function(){document.querySelectorAll(".card,.hero").forEach(function(el){io.observe(el);});},0);
+}
+/* ===== theme ===== */
+var THEME=localStorage.getItem("v2cfg_theme")||"dark";
+function applyThemeBtn(){$("themeBtn").innerHTML=(THEME==="dark")
+  ?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>'
+  :'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+}
+$("themeBtn").onclick=function(){THEME=(THEME==="dark"?"light":"dark");localStorage.setItem("v2cfg_theme",THEME);
+  document.documentElement.dataset.theme=THEME;applyThemeBtn();};
+document.documentElement.dataset.theme=THEME;applyThemeBtn();
+/* ===== hero ===== */
+if(localStorage.getItem("v2cfg_hero")==="1")$("hero").style.display="none";
+$("heroX").onclick=function(){localStorage.setItem("v2cfg_hero","1");$("hero").style.display="none";};
+$("heroGo").onclick=function(){document.querySelector("#runAll").scrollIntoView({behavior:"smooth",block:"center"});};
+/* ===== i18n apply ===== */
+function applyI18n(){
+  document.documentElement.lang=LANG;
+  document.documentElement.dir=(LANG==="fa"?"rtl":"ltr");
+  document.querySelectorAll("[data-i]").forEach(function(el){
+    var v=T(el.dataset.i);if(v!=null)el.innerHTML=v;
+  });
+  document.title=T("t1");
+  $("langBtn").querySelector("span").textContent=(LANG==="fa"?"FA":"EN");
+  renderSubs(true);renderApps();renderProxy();renderHelp();renderAbout();
+}
+$("langBtn").onclick=function(){LANG=(LANG==="fa"?"en":"fa");localStorage.setItem("v2cfg_lang",LANG);applyI18n();};
 /* ===== bottom nav ===== */
 document.querySelectorAll(".bnav button").forEach(function(b){
   b.onclick=function(){
@@ -562,8 +637,17 @@ document.querySelectorAll(".bnav button").forEach(function(b){
     window.scrollTo(0,0);
   };
 });
-/* ===== boot ===== */
+/* ===== boot (with skeletons) ===== */
+function subSkeletons(){
+  var box=$("subList");
+  box.innerHTML=Array(5).fill(0).map(function(_,i){
+    return '<div class="skel" style="animation-delay:'+(i*120)+'ms"><div class="sl w60"></div><div class="sl w80"></div></div>';
+  }).join("");
+}
+function feedSkeleton(){$("feedList").innerHTML='<div class="skelrow"><span class="sl"></span><span class="sl w40" style="flex:0 0 80px"></span></div>';}
+function proxySkeleton(){$("proxyList").innerHTML='<div class="skelrow"><span class="sl"></span><span class="sl w40" style="flex:0 0 90px"></span><span class="sl w60" style="flex:0 0 120px"></span></div><div class="skelrow" style="animation-delay:.15s"><span class="sl"></span><span class="sl w40" style="flex:0 0 90px"></span><span class="sl w60" style="flex:0 0 120px"></span></div>';}
 function boot(){
+  subSkeletons();feedSkeleton();proxySkeleton();
   Promise.all([
     fetch("subs/subscriptions.txt",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("subs");return r.text();}),
     fetch("subs/subs.json",{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("meta");return r.json();}),
@@ -578,15 +662,22 @@ function boot(){
     applyI18n();
   }).catch(function(e){
     $("liveChip").innerHTML='<span class="dot"></span><span>'+(LANG==="fa"?"خطای لود":"Load error")+'</span>';
-    $("subList").innerHTML='<p class="hint" style="padding:8px">'+esc(LANG==="fa"?"لود داده با مشکل ("+e.message+") — صفحه رو دوباره باز کن.":"Data load error ("+e.message+") — reload the page.")+'</p>';
+    $("subList").innerHTML='<p class="hint" style="padding:8px">'+esc((LANG==="fa"?"لود داده با مشکل (":"Data load error (")+e.message+")")+'</p>';
+    proxySkeleton();
   });
 }
-/* ===== subs ===== */
-var renderedSub={};
+/* ===== meta helper ===== */
 function metaFor(url){
   for(var i=0;i<S.meta.length;i++){var s=S.meta[i];
     if(!isMasked(url)&&s.url&&url===s.url)return s;}
   return null;
+}
+/* ===== subs ===== */
+var renderedSub={};
+function subSkeletonRows(){
+  return Array(6).fill(0).map(function(_,i){
+    return '<div class="skelrow" style="animation-delay:'+(i*100)+'ms"><span class="sl w40" style="flex:0 0 140px"></span><span class="sl"></span><span class="sl w40" style="flex:0 0 60px"></span></div>';
+  }).join("");
 }
 function renderSubs(keep){
   var box=$("subList");
@@ -598,10 +689,11 @@ function renderSubs(keep){
       var meta=metaFor(url)||{};
       d.innerHTML=
         '<div class="shead">'+
-        '<div><div class="sname">'+(masked?T("masked"):esc(meta.name||T("subn",{n:faNum(idx+1)})))+'</div>'+
+        '<div class="sgrow"><div class="sname">'+(masked?T("masked"):esc(meta.name||T("subn",{n:faNum(idx+1)})))+'</div>'+
         '<div class="smeta">'+(masked?'<span class="hint dim">'+T("maskedNote")+'</span>':
-          '<span class="hint dim">'+esc(url.match(/barry-far/)?"barry-far / GitHub":"atrvatam")+'</span>')+'</div></div>'+
-        '<button class="btn sm" id="ts'+idx+'">'+T("test")+'</button>'+
+          '<span class="hint dim">'+(url.match(/barry-far/)?"barry-far · GitHub":"atrvatam")+'</span>')+'</div></div>'+
+        '<button class="iconbtn" id="cs'+idx+'" title="'+T("copysub")+'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></button>'+
+        '<button class="btn sm primary" id="ts'+idx+'">'+T("open")+'</button>'+
         '<span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>'+
         '</div><div class="sbody" id="sb'+idx+'"></div>';
       box.appendChild(d);
@@ -610,15 +702,10 @@ function renderSubs(keep){
         d.classList.toggle("open");
         if(d.classList.contains("open")&&!masked)loadSub(idx);
       };
-      $("ts"+idx).onclick=function(ev){ev.stopPropagation();testSub(idx);};
+      $("ts"+idx).onclick=function(ev){ev.stopPropagation();d.classList.add("open");if(!masked)loadSub(idx);};
+      $("cs"+idx).onclick=function(ev){ev.stopPropagation();copySubUrl(url);};
     });
   }
-  // refresh chips/labels on language change
-  S.subs.forEach(function(url,idx){
-    var d=$("sub"+idx);if(!d)return;
-    d.querySelector(".sname").childNodes[0]&&masked0(d,url);
-  });
-  function masked0(d,url){/* no-op: labels already rendered; acceptable */}
 }
 function fetchLines(url,done){
   var d=S.sub[url];
@@ -642,7 +729,7 @@ function loadSub(idx){
     return;
   }
   var body=$("sb"+idx);
-  body.innerHTML='<p class="hint">'+T("load")+'</p>';
+  body.innerHTML='<div>'+subSkeletonRows()+'</div><p class="hint dim" style="text-align:center;margin-top:8px">'+T("load")+'</p>';
   fetchLines(url,function(err){
     if(err){
       var st=chipEl(idx);st.className="chip mut";st.textContent=(err.name==="AbortError")?T("timeout"):T("cors");
@@ -680,12 +767,12 @@ function renderSubBody(idx,eps){
   var cap=400;
   eps.slice(0,cap).forEach(function(e){list.appendChild(makeRow(e));});
   if(eps.length>cap){
-    var mo=document.createElement("button");mo.className="btn sm";mo.style.marginTop="8px";
+    var mo=document.createElement("button");mo.className="btn sm ghost";mo.style.marginTop="8px";
     mo.textContent=T("more",{n:faNum(eps.length-cap)});
     mo.onclick=function(){mo.remove();eps.slice(cap).forEach(function(e){list.appendChild(makeRow(e));});};
     wrap.appendChild(mo);
   }
-  wrap.querySelector('[data-a="testall"]').onclick=function(){testSub(idx);};
+  wrap.querySelector('[data-a="testall"]').onclick=function(){probeSub(idx,S.sub[S.subs[idx]]);};
   wrap.querySelector('[data-a="cplive"]').onclick=function(){
     var live=S.sub[S.subs[idx]].eps.filter(function(e){return e.status==="ok";});
     copyLinks(live.map(function(e){return e.link;}));
@@ -724,7 +811,7 @@ function mergeLive(items){
   var seen={};S.modalPool.forEach(function(x){seen[x.link]=1;});
   items.forEach(function(x){if(!seen[x.link]){seen[x.link]=1;S.modalPool.push(x);}});
 }
-/* ===== test ONE sub (fast, parallel) ===== */
+/* ===== test ONE sub ===== */
 function testSub(idx){
   var url=S.subs[idx];
   if(isMasked(url)){toast(T("maskedToast"));return;}
@@ -796,14 +883,14 @@ $("modal").onclick=function(ev){if(ev.target===this)this.classList.remove("on");
 $("mCopyTop").onclick=function(){copyLinks(S.modalPool.slice(0,10).map(function(x){return x.link;}));};
 $("mCopyAll").onclick=function(){copyLinks(S.modalPool.map(function(x){return x.link;}));};
 $("mShare").onclick=function(){shareLinks(S.modalPool.slice(0,10).map(function(x){return x.link;}));};
-/* ===== TEST ALL (gentle: 8 samples per sub, parallel 4) ===== */
+/* ===== TEST ALL ===== */
 $("runAll").onclick=function(){
   var btn=$("runAll");btn.disabled=true;
   $("allProg").classList.add("on");
   var i=0,finDone=0,finTotal=0;
   $("allTxt").textContent=T("ready");
   function tick(pct){pct=Math.min(100,Math.max(0,Math.round(pct)));
-    $("allFill").style.width=pct+"%";$("allPct").textContent=faNum(pct)+"٪";$("allTxt").textContent=T("pinging",{n:""});}
+    $("allFill").style.width=pct+"%";$("allPct").textContent=faNum(pct)+"٪";}
   function next(){
     if(i>=S.subs.length){finishAll();return;}
     var url=S.subs[i];i++;
@@ -817,7 +904,7 @@ $("runAll").onclick=function(){
       pick.forEach(function(e){e.status="test";});
       finTotal=pick.length;
       probeBatch(pick,
-        function(e,done){tick((finDone+done)/S.subs.length*100+(finTotal?0:0));},
+        function(e,done){tick((finDone+done)/S.subs.length*100);},
         function(){
           var live=pick.filter(function(e){return e.status==="ok";}).sort(function(a,b){return a.ms-b.ms;});
           mergeLive(live.map(function(e){return{host:e.ep.h,port:e.ep.p,proto:e.ep.pr,link:e.link,ms:e.ms,sub:url};}));
@@ -837,54 +924,71 @@ $("runAll").onclick=function(){
   }
   next();
 };
-/* ===== apps (with OS filter) ===== */
+/* ===== apps (OS-tagged links: filter affects both cards AND their links) ===== */
 var APPS=[
- {n:"v2rayN",os:["windows","mac"],d:"Windows · VLESS/VMess/Trojan/SS/SSR · internal sub & ping",
-  a:[["Download exe (Win 64)","https://github.com/2dust/v2rayN/releases/latest/download/v2rayN-windows-64.zip",1],["Releases","https://github.com/2dust/v2rayN/releases"]],
+ {n:"v2rayN",os:["windows","mac"],d:"Windows & macOS · VLESS/VMess/Trojan/SS/SSR · internal sub & ping",
+  a:[["Win 64 exe","https://github.com/2dust/v2rayN/releases/latest/download/v2rayN-windows-64.zip",1,["windows"]],
+     ["macOS dmg","https://github.com/2dust/v2rayN/releases/latest/download/v2rayN-macos-10.9.5-universal.dmg",0,["mac"]],
+     ["All releases","https://github.com/2dust/v2rayN/releases",0,null]],
   use:"Import → from file/clipboard · Latency test · concurrent ping 5–10"},
  {n:"Hiddify",os:["android","ios","windows","mac","linux"],d:"All platforms · every protocol incl. Hysteria2/Tuic · built-in TG proxy",
-  a:[["Releases (APK/EXE/DMG)","https://github.com/hiddify/hiddify-app/releases/latest",1],["Site","https://hiddify.com"],["Google Play","https://play.google.com/store/apps/details?id=app.hiddify.com"]],
+  a:[["Android APK","https://github.com/hiddify/hiddify-app/releases/latest/download/HiddifyAndroid.apk",1,["android"]],
+     ["Windows","https://github.com/hiddify/hiddify-app/releases/latest/download/HiddifySetup.exe",1,["windows"]],
+     ["iOS","https://apps.apple.com/app/hiddify-vpn/id6472253555",0,["ios"]],
+     ["All platforms","https://github.com/hiddify/hiddify-app/releases/latest",0,null]],
   use:"Import Link (multi-line) · Real latency · Socks5 port 1080"},
  {n:"V2rayNG",os:["android"],d:"Android classic · VLESS/VMess/SS/SSR/Trojan",
-  a:[["APK from GitHub","https://github.com/2dust/v2rayNG/releases/latest",1],["Google Play","https://play.google.com/store/apps/details?id=com.github.krizzax.v2rayng"]],
+  a:[["APK","https://github.com/2dust/v2rayNG/releases/latest",1,["android"]],
+     ["Google Play","https://play.google.com/store/apps/details?id=com.github.krizzax.v2rayng",0,["android"]]],
   use:"⋮ → Import → from clipboard · Test latency all"},
  {n:"Happ",os:["android","ios"],d:"Simple & fast · main protocols",
-  a:[["Releases","https://github.com/happier10000/happ/releases/latest",1],["Site","https://happ.wiki/"]],
+  a:[["Android APK","https://github.com/happier10000/happ/releases/latest",1,["android"]],
+     ["iOS (IPA)","https://github.com/happier10000/happ/releases/latest",0,["ios"]],
+     ["Site","https://happ.wiki/",0,null]],
   use:"Share/copy the link → import"},
  {n:"V2rayBox",os:["ios"],d:"Full protocol support (best for h2/tuic on iOS)",
-  a:[["Releases","https://github.com/XIU2/V2rayBox/releases/latest",1],["GitHub","https://github.com/XIU2/V2rayBox"]],
+  a:[["iOS IPA","https://github.com/XIU2/V2rayBox/releases/latest",1,["ios"]],
+     ["GitHub","https://github.com/XIU2/V2rayBox",0,null]],
   use:"Import → clipboard/file/URL · Latency"},
  {n:"v2rayPSI",os:["ios"],d:"iOS · vless/vmess/ss/ssr/trojan",
-  a:[["GitHub","https://github.com/psy-V2Ray/V2rayPSI",1],["Site","https://v2rayps.net/"]],
+  a:[["GitHub","https://github.com/psy-V2Ray/V2rayPSI",1,["ios"]],
+     ["Site","https://v2rayps.net/",0,null]],
   use:"+ → Import from clipboard"},
  {n:"mihomo (Clash Meta)",os:["windows","mac","linux"],d:"Strongest for Hysteria2 · switchable proxies",
-  a:[["Releases","https://github.com/MetaCube/mihomo/releases/latest",1],["Mihomo Party (GUI)","https://github.com/mihomo-party/app/releases/latest"]],
+  a:[["Windows","https://github.com/MetaCube/mihomo/releases/latest",1,["windows"]],
+     ["macOS/Linux","https://github.com/MetaCube/mihomo/releases/latest",0,["mac","linux"]],
+     ["Mihomo Party (GUI)","https://github.com/mihomo-party/app/releases/latest",0,null]],
   use:"yaml proxies + share links"},
  {n:"sing-box",os:["android","ios","windows","mac","linux"],d:"Modern core · all protocols · light",
-  a:[["Releases","https://github.com/SagerNet/sing-box/releases/latest",1]],
+  a:[["Releases (all OS)","https://github.com/SagerNet/sing-box/releases/latest",1,null],
+     ["Site","https://sing-box.sagernet.org/",0,null]],
   use:"JSON outbounds from the guide + profile"},
  {n:"Telegram",os:["android","ios","windows","mac","linux"],d:"For proxy use, see the “TG proxy” tab",
-  a:[["Official downloads","https://telegram.org/downloads",1]],
+  a:[["Official downloads","https://telegram.org/downloads",1,null]],
   use:"Settings → Connections → Proxy → Socks5"}
 ];
+var OSNAMES={android:"Android",ios:"iOS",windows:"Windows",mac:"macOS",linux:"Linux"};
 function renderApps(){
   var g=$("appsGrid");g.innerHTML="";
+  var selOs=(document.querySelector("#osRow .osb.on")||{}).dataset?document.querySelector("#osRow .osb.on").dataset.os:"all";
   APPS.forEach(function(a,ai){
-    var card=document.createElement("div");card.className="app";card.dataset.os=a.os.join(",");
-    card.style.setProperty("--i",ai%8);
+    var showCard=(selOs==="all")||(a.os.indexOf(selOs)>=0);
+    if(!showCard)return;
+    var card=document.createElement("div");card.className="app";card.style.setProperty("--i",ai%8);
     var pills=a.os.map(function(o){
-      var cls={android:"a",ios:"i",windows:"w",mac:"m",linux:"l"}[o]||"l";
-      return '<span class="pillp '+cls+'">'+({android:"Android",ios:"iOS",windows:"Windows",mac:"macOS",linux:"Linux"}[o])+'</span>';
+      return '<span class="pillp'+(selOs===o?" hl":"")+'">'+OSNAMES[o]+'</span>';
     }).join("");
+    var links=a.a.filter(function(u){return u[3]===null||selOs==="all"||u[3].indexOf(selOs)>=0;});
     card.innerHTML=
-      '<h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:17px;height:17px;color:var(--acc)"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>'+esc(a.n)+'</h4>'+
-      '<div style="display:flex;gap:5px;flex-wrap:wrap;margin:4px 0 7px">'+pills+'</div>'+
+      '<div class="ah"><span class="aic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span>'+
+      '<div><h4>'+esc(a.n)+'</h4></div></div>'+
+      '<div style="display:flex;gap:5px;flex-wrap:wrap;margin:0 0 7px">'+pills+'</div>'+
       '<div class="d">'+esc(a.d)+'</div>'+
-      '<div class="hint dim" style="margin:0 0 9px;font-size:10.5px">'+esc(a.use)+'</div>'+
-      '<div class="acts">'+a.a.map(function(u){
+      '<div class="use">'+esc(a.use)+'</div>'+
+      '<div class="acts">'+(links.length?links.map(function(u){
         var cls=u[2]?"btn sm primary":"btn sm ghost";
         return '<button class="'+cls+'" data-u="'+esc(u[1])+'" data-dl="'+(u[2]?"1":"0")+'">'+esc(u[0])+'</button>';
-      }).join("")+'</div>';
+      }).join(""):'<span class="hint dim">—</span>')+'</div>';
     g.appendChild(card);
   });
   g.querySelectorAll("[data-u]").forEach(function(b){
@@ -902,43 +1006,10 @@ document.querySelectorAll("#osRow .osb").forEach(function(b){
   b.onclick=function(){
     document.querySelectorAll("#osRow .osb").forEach(function(x){x.classList.remove("on");});
     b.classList.add("on");
-    var os=b.dataset.os;
-    document.querySelectorAll("#appsGrid .app").forEach(function(c){
-      c.style.display=(os==="all"||c.dataset.os.indexOf(os)>=0)?"block":"none";
-    });
+    renderApps();
   };
 });
-/* ===== proxy tab ===== */
-function renderProxy(){
-  var box=$("proxyList");
-  var pool=S.modalPool.slice().sort(function(a,b){return a.ms-b.ms;}).slice(0,8);
-  if(!pool.length){box.innerHTML='<p class="hint">'+T("proxyHint")+'</p>';return;}
-  box.innerHTML="";
-  pool.forEach(function(x){
-    var c=document.createElement("div");c.className="pcard live";
-    c.innerHTML=
-      '<div><div class="host mono" style="text-align:right;font-size:12.5px;font-weight:800">'+esc(x.host)+':'+x.port+'</div>'+
-      '<div class="pm"><span class="chip ok" style="font-size:10px;padding:0 8px">'+T("liveok")+" · "+x.ms+' ms</span> <span class="hint dim">'+esc(x.proto)+'</span></div></div>'+
-      '<div class="acts">'+
-      '<button class="btn sm" data-copy="'+esc(x.link)+'">'+(LANG==="fa"?"کپی کانفیگ":"Copy config")+'</button>'+
-      '<button class="btn sm gold" data-tg="'+esc(x.link)+'">'+(LANG==="fa"?"کپی تنظیمات تلگرام":"Copy TG settings")+'</button>'+
-      '<button class="btn sm" data-open="1">'+(LANG==="fa"?"باز کردن تلگرام":"Open Telegram")+'</button></div>';
-    c.querySelector("[data-copy]").onclick=function(){copyLinks([x.link]);};
-    c.querySelector("[data-tg]").onclick=function(){
-      copyText("Type: Socks5\nServer: 127.0.0.1\nPort: 1080\nUsername: —\nPassword: —\n(via Hiddify/v2rayN with "+x.host+":"+x.port+")");
-    };
-    c.querySelector("[data-open]").onclick=function(){openTg();};
-    box.appendChild(c);
-  });
-}
-function openTg(){
-  var isMobile=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
-  window.open(isMobile?"tg://":"https://telegram.org","_blank","noopener");
-  setTimeout(function(){
-    toast(LANG==="fa"?T("tg"):"Telegram not installed? Get it: <b><a href='https://telegram.org/downloads' style='color:var(--gold)'>telegram.org</a></b>");
-  },1200);
-}
-/* ===== help (structured cards) ===== */
+/* ===== help ===== */
 var HELP=[
  {n:"Hiddify",os:"همه پلتفرم‌ها",i:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
   install:"تب «اپ‌ها» — ساده‌ترین کلاینت برای شروع",
@@ -971,8 +1042,8 @@ function renderHelp(){
   HELP.forEach(function(h,i){
     var d=document.createElement("div");d.className="hcard";d.style.setProperty("--i",i);
     d.innerHTML=
-      '<div class="hh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+h.i+'</svg>'+
-      '<b>'+esc(h.n)+'</b><span class="pillp l">'+esc(h.os)+'</span></div>'+
+      '<div class="hh"><span class="hic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">'+h.i+'</svg></span>'+
+      '<b>'+esc(h.n)+'</b><span class="pillp">'+esc(h.os)+'</span></div>'+
       '<div class="hrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M8 11l4 4 4-4M4 21h16"/></svg><span class="hl">'+T("hInstall")+'</span><span>'+esc(h.install)+'</span></div>'+
       '<div class="hrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12H7M11 8l-4 4 4 4M3 4v16"/></svg><span class="hl">'+T("hImport")+'</span><span><span class="k">'+esc(h.import)+'</span></span></div>'+
       '<div class="hrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg><span class="hl">'+T("hTest")+'</span><span>'+esc(h.test)+'</span></div>'+
@@ -980,19 +1051,51 @@ function renderHelp(){
     box.appendChild(d);
   });
 }
-/* ===== about ===== */
+/* ===== proxy ===== */
+function renderProxy(){
+  var box=$("proxyList");
+  var pool=S.modalPool.slice().sort(function(a,b){return a.ms-b.ms;}).slice(0,8);
+  if(!pool.length){box.innerHTML='<p class="hint">'+T("proxyHint")+'</p>';return;}
+  box.innerHTML="";
+  pool.forEach(function(x,i){
+    var c=document.createElement("div");c.className="pcard live";c.style.animationDelay=(i*60)+"ms";
+    c.innerHTML=
+      '<div><div class="host mono" style="text-align:right;font-size:12.5px;font-weight:800">'+esc(x.host)+':'+x.port+'</div>'+
+      '<div class="pm"><span class="chip ok" style="font-size:10px;padding:0 8px">'+T("liveok")+" · "+x.ms+' ms</span> <span class="hint dim">'+esc(x.proto)+'</span></div></div>'+
+      '<div class="acts">'+
+      '<button class="btn sm" data-copy="'+esc(x.link)+'">'+(LANG==="fa"?"کپی کانفیگ":"Copy config")+'</button>'+
+      '<button class="btn sm gold" data-tg="'+esc(x.link)+'">'+(LANG==="fa"?"کپی تنظیمات تلگرام":"Copy TG settings")+'</button>'+
+      '<button class="btn sm" data-open="1">'+(LANG==="fa"?"باز کردن تلگرام":"Open Telegram")+'</button></div>';
+    c.querySelector("[data-copy]").onclick=function(){copyLinks([x.link]);};
+    c.querySelector("[data-tg]").onclick=function(){
+      copyText("Type: Socks5\nServer: 127.0.0.1\nPort: 1080\nUsername: —\nPassword: —\n(via Hiddify/v2rayN with "+x.host+":"+x.port+")");
+    };
+    c.querySelector("[data-open]").onclick=function(){openTg();};
+    box.appendChild(c);
+  });
+}
+function openTg(){
+  var isMobile=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent);
+  window.open(isMobile?"tg://":"https://telegram.org","_blank","noopener");
+  setTimeout(function(){
+    toast(LANG==="fa"?T("tg"):"Telegram not installed? Get it: <b><a href='https://telegram.org/downloads' style='color:var(--acc2)'>telegram.org</a></b>");
+  },1200);
+}
+/* ===== about (real interests from the owner's GitHub) ===== */
 var PROFILE={
-  name:"SkyDencer (Dexster)",
-  tg:"skydencer", // ← placeholder: your real Telegram username
-  gh:"https://github.com/SkyDencer",
-  interests:["Proxy tools & V2Ray","Web apps","Data crawling","AI agents","Telegram bots"]
+  name:"Dexster · SkyDencer",
+  tg:"skydencer", // placeholder — real handle to be confirmed
+  gh:["https://github.com/SkyDencer","https://github.com/dexster"],
+  interests:["i1","i2","i3","i4","i5","i6"]
 };
 function renderAbout(){
   var m=$("aboutMeta"),t=$("aboutTags");if(!m||!t)return;
   m.innerHTML=
-    '<a class="alink" href="'+esc("https://t.me/"+PROFILE.tg)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>'+esc(PROFILE.tg)+'</a>'+
-    '<a class="alink" href="'+esc(PROFILE.gh)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.76.6-3.34-1.34-3.34-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.52 1.02 1.52 1.02.88 1.5 2.32 1.07 2.88.82.09-.63.36-1.07.65-1.32-2.28-.24-4.68-1.14-4.68-5.07 0-1.12.4-2.05.99-2.76-.1-.26-.43-1.3.09-2.7 0 0 .8-.27 2.63.99a9.1 9.1 0 0 1 4.76 0c1.83-1.26 2.62-.99 2.62-.99.53 1.4.2 2.44.1 2.7.59.71.99 1.64.99 2.76 0 3.94-2.41 4.83-4.7 5.06.37.32.7.95.7 1.92v2.86c0 .26.18.58.69.48A10 10 0 0 0 12 2z"/></svg>SkyDencer</a>';
-  t.innerHTML=PROFILE.interests.map(function(s){return '<span class="chip mut">'+esc(s)+'</span>';}).join("");
+    '<a class="alink" href="https://t.me/'+esc(PROFILE.tg)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>'+T("tgLabel")+" @"+esc(PROFILE.tg)+'</a>'+
+    PROFILE.gh.map(function(u){
+      return '<a class="alink" href="'+esc(u)+'" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.76.6-3.34-1.34-3.34-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.52 1.02 1.52 1.02.88 1.5 2.32 1.07 2.88.82.09-.63.36-1.07.65-1.32-2.28-.24-4.68-1.14-4.68-5.07 0-1.12.4-2.05.99-2.76-.1-.26-.43-1.3.09-2.7 0 0 .8-.27 2.63.99a9.1 9.1 0 0 1 4.76 0c1.83-1.26 2.62-.99 2.62-.99.53 1.4.2 2.44.1 2.7.59.71.99 1.64.99 2.76 0 3.94-2.41 4.83-4.7 5.06.37.32.7.95.7 1.92v2.86c0 .26.18.58.69.48A10 10 0 0 0 12 2z"/></svg>'+T("ghLabel")+"</a>";
+    }).join("");
+  t.innerHTML=PROFILE.interests.map(function(k){return '<span class="chip acc">'+T(k)+'</span>';}).join("");
 }
 /* ===== live feed (data/feed.json — filled by the fetcher) ===== */
 function loadFeed(){
@@ -1005,17 +1108,17 @@ function loadFeed(){
     items.forEach(function(it,i){
       var d=document.createElement("div");d.className="feedrow";d.style.animationDelay=(i*40)+"ms";
       d.innerHTML='<span class="dotst ok" style="width:8px;height:8px"></span>'+
-        '<div class="grow"><div class="host mono" style="font-size:12px">'+esc(it.host||("link"))+'</div>'+
+        '<div class="grow"><div class="host mono" style="font-size:12px">'+esc(it.host||"link")+'</div>'+
         '<div class="pm"><span class="chip mut" style="font-size:10px;padding:0 7px">'+esc(it.proto||"link")+'</span> '+
         '<span class="hint dim">'+esc(it.src||"")+'</span></div></div>'+
-        '<button class="btn sm" data-l="'+esc(it.link)+'">کپی</button>';
+        '<button class="btn sm ghost">'+(LANG==="fa"?"کپی":"Copy")+'</button>';
       d.querySelector("button").onclick=function(){copyLinks([it.link]);};
       box.appendChild(d);
     });
-    if(f.updated_at)box.insertAdjacentHTML("beforeend",'<p class="hint dim">آخرین بروزرسانی: '+esc(f.updated_at)+'</p>');
-  }).catch(function(){/* empty state stays */});
+    if(f.updated_at)box.insertAdjacentHTML("beforeend",'<p class="hint dim">'+T("flast")+': '+esc(f.updated_at)+'</p>');
+  }).catch(function(){$("feedList").innerHTML='<p class="hint dim">'+T("f3")+'</p>';});
 }
-/* ===== go ===== */
+/* ===== go (all vars defined above this point) ===== */
 boot();
 renderHelp();renderAbout();loadFeed();
 applyI18n();
