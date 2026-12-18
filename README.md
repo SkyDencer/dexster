@@ -24,6 +24,7 @@
 ## ساختار رپو
 
 ```
+├── index.html                ← صفحه‌ی GitHub Pages: تست زنده + کپی چندتایی (skydencer.github.io/v2ray-config)
 ├── README.md                 ← همین فایل
 ├── guides/
 │   ├── IMPORT-GUIDES.md      ← چطوری توی v2rayPSI / V2rayNG / V2rayBox / v2rayN / Qv2ray / sing-box ایمپورت کنی
@@ -40,6 +41,9 @@
 ```
 
 ## شروع سریع
+
+**📱 روی گوشی:** صفحه‌ی آماده‌ی تست و انتخاب بهترین کانفیگ‌ها:
+👉 **https://skydencer.github.io/v2ray-config/** (GitHub Pages — تست زنده سابات، لیست بهترین‌ها با پینگ پایین، کپی چندتایی به کلیپ‌بورد)
 
 1. **ایمپورت توی کلاینت:**
    - گوشی (اندروید): **V2rayNG** — یه لینک از هر خط `share-links/*.txt` رو کپی/شی어 کن → خودکار ایمپورت می‌شه؛ یا `subs/subscriptions.txt` رو به‌عنوان ساب URL اضافه کن. راهنمای کامل: [`guides/IMPORT-GUIDES.md`](guides/IMPORT-GUIDES.md)

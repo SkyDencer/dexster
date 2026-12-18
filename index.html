@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#1e3a8a">
+<title>V2Ray Config — تست و انتخاب بهترین کانفیگ</title>
+<style>
+:root{--bg:#f4f6f9;--card:#fff;--ink:#1b2430;--mut:#6a7484;--line:#e3e7ee;
+  --acc:#2563eb;--accD:#1e40af;--ok:#15803d;--okBg:#e5f6ec;--bad:#b91c1c;--badBg:#fdeaea;
+  --naBg:#eef0f4;--chip:#e8efff;--warn:#b45309;--warnBg:#fff4d6}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.65 "Segoe UI",Tahoma,sans-serif}
+header{background:linear-gradient(120deg,#16285e,#2563eb);color:#fff;padding:14px 16px 18px;position:sticky;top:0;z-index:50}
+header h1{margin:0;font-size:17px}
+header p{margin:4px 0 0;font-size:12px;opacity:.85}
+main{max-width:760px;margin:0 auto;padding:12px 12px 90px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.tab{flex:0 0 auto;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);
+  font:inherit;font-weight:700;font-size:13.5px;color:var(--mut);cursor:pointer}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{margin:0 0 8px;font-size:15px}
+.hint{color:var(--mut);font-size:12.5px}
+.mono{font-family:Consolas,monospace;font-size:11.5px;direction:ltr;text-align:left;word-break:break-all}
+.chip{display:inline-block;border-radius:8px;padding:1px 8px;font-size:11px;font-weight:700}
+.chip.b{background:var(--chip);color:var(--accD)}
+.chip.ok{background:var(--okBg);color:var(--ok)}
+.chip.bad{background:var(--badBg);color:var(--bad)}
+.chip.na{background:var(--naBg);color:var(--mut)}
+.chip.w{background:var(--warnBg);color:var(--warn)}
+button{font:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer;font-size:13.5px;font-weight:600}
+button:active{background:#eef2ff}
+button.primary{background:var(--acc);border-color:var(--acc);color:#fff;font-size:15px;padding:11px 18px}
+button.big{width:100%;margin-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--mut);font-size:12px;text-align:right;padding:6px;border-bottom:1px solid var(--line)}
+td{padding:7px 6px;border-bottom:1px solid #f0f2f5;vertical-align:top}
+.progress{height:8px;background:#e9edf4;border-radius:99px;overflow:hidden;margin:10px 0}
+.progress>div{height:100%;background:var(--acc);width:0;transition:width .25s}
+.cfig{display:flex;gap:9px;align-items:flex-start;padding:9px 4px;border-bottom:1px solid #f0f2f5}
+.cfig input[type=checkbox]{width:20px;height:20px;margin:3px 0 0 0;accent-color:var(--acc);flex:0 0 auto}
+.cfig .grow{flex:1;min-width:0}
+.cfig .host{font-size:13px;font-weight:700}
+.cfig .meta{font-size:11.5px;color:var(--mut)}
+.toast{position:fixed;right:12px;left:12px;bottom:12px;background:#111827;color:#fff;border-radius:12px;
+  padding:12px 14px;font-size:13px;z-index:99;box-shadow:0 6px 24px rgba(0,0,0,.35);display:none}
+.toast b{color:#93c5fd}
+.note{background:var(--warnBg);border:1px solid #f1dfb1;border-radius:10px;padding:9px 12px;font-size:12.5px;color:var(--warn);margin-top:8px}
+.bottombar{position:fixed;right:0;left:0;bottom:0;background:#fff;border-top:1px solid var(--line);
+  padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:none;z-index:40;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.bottombar .row{justify-content:space-between}
+select{font:inherit;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card)}
+.hidden{display:none}
+a{color:var(--acc)}
+</style>
+</head>
+<body>
+<header>
+  <h1>🛰️ V2Ray Config — تست زنده سابسکریپشن‌ها</h1>
+  <p>لیست بهترین کانفیگ‌ها با کمترین پینگ + کپی چندتایی برای V2rayNG / v2rayPSI / V2rayBox</p>
+</header>
+<main>
+  <div class="tabs">
+    <button class="tab on" data-t="t1">تست و بهترین‌ها</button>
+    <button class="tab" data-t="t2">همه‌ی کانفیگ‌ها</button>
+    <button class="tab" data-t="t3">درباره</button>
+  </div>
+
+  <section id="s1">
+    <div class="card">
+      <h2>سابسکریپشن‌ها <span id="nSubs" class="hint">(…)</span></h2>
+      <div id="sublist"></div>
+      <button class="primary big" id="runAll">⚡ تست زنده‌ی همه‌ی سابات</button>
+      <div class="progress hidden" id="progWrap"><div id="pbar"></div></div>
+      <div class="hint" id="progTxt"></div>
+      <div class="note">مرورگر روی گوشی فقط می‌تونه ① DNS بگیره ② پورت‌های ۴۴۳/۸۰ رو چک کنه. کانفیگ‌های با پورت دیگه «تست با test.py» نشون داده می‌شن — اگه می‌خوای همه رو دقیق پینگ کنی، <code>python test/test.py --top 30</code> رو روی کامپیوتر بزن.</div>
+    </div>
+
+    <div class="card hidden" id="bestCard">
+      <h2>✅ بهترین کانفیگ‌ها (زنده‌ها، بر اساس پینگ)</h2>
+      <div class="row">
+        <button class="primary" id="copyTop10">کپی ۱۰ برتر</button>
+        <button id="copyTop20">کپی ۲۰ برتر</button>
+        <button id="copySel">کپی انتخابی (<span id="selN">0</span>)</button>
+        <button id="selAll">انتخاب همه‌ی زنده‌ها</button>
+      </div>
+      <div id="bestList" style="margin-top:8px"></div>
+      <div class="note" id="importGuide" style="display:none"></div>
+    </div>
+  </section>
+
+  <section id="s2" class="hidden">
+    <div class="card">
+      <h2>همه‌ی کانفیگ‌ها — <span id="nCfg">…</span></h2>
+      <div class="row">
+        <select id="protoSel"></select>
+        <button id="copyProto">کپی همه‌ی این پروتکل</button>
+        <button id="moreBtn">+۲۰۰ تا</button>
+      </div>
+      <div id="cfgList" style="margin-top:8px"></div>
+    </div>
+  </section>
+
+  <section id="s3" class="hidden">
+    <div class="card">
+      <h2>درباره و منابع</h2>
+      <ul style="margin:6px 0;padding:18px">
+        <li><a href="https://github.com/SkyDencer/v2ray-config" target="_blank">ریپوی GitHub</a> — آرشیو کامل (۶٬۷۷۲ لینک، ۲٬۷۹۹ سرور)</li>
+        <li><b>راهنمای ایمپورت توی اپ‌ها:</b> <code>guides/IMPORT-GUIDES.md</code> (v2rayPSI / V2rayNG / V2rayBox / v2rayN / sing-box / mihomo)</li>
+        <li><b>منبع هر کانفیگ از کجاست:</b> <code>guides/SOURCES.md</code></li>
+        <li><b>تست کامل روی کامپیوتر:</b> <code>python test/test.py --top 30</code></li>
+      </ul>
+      <div class="hint">استفاده شخصی. کانفیگ‌ها از سابات پابلیک barry-far و سابات‌های شخصی جمع‌آوری شده و خیلی‌شون ممکنه مرده باشن — همیشه اول تست بگیر.</div>
+    </div>
+  </section>
+</main>
+
+<div class="bottombar" id="bbar">
+  <div class="row">
+    <span class="hint">انتخاب: <b id="bbN">0</b></span>
+    <div class="row" style="flex:0 0 auto">
+      <button class="primary" id="bbCopy">📋 کپی انتخابی</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+"use strict";
+var SUBS_TXT="subs/subscriptions.txt",SUBS_JSON="subs/subs.json",ALL="share-links/all.txt",STATS="stats.json";
+var ST={subs:[],subsMeta:[],links:[],best:[],sel:new Set(),protoCounts:{},shown:300};
+function $(id){return document.getElementById(id);}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function toast(msg){var t=$("toast");t.innerHTML=msg;t.style.display="block";clearTimeout(t._to);t._to=setTimeout(function(){t.style.display="none";},9000);}
+function copyText(text,msg){
+  function done(){toast(msg||"کپی شد ✔");}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done).catch(function(){fb();});}
+  else fb();
+  function fb(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.focus();ta.select();try{document.execCommand("copy");done();}catch(e){alert("کپی نشد — لینک‌ها رو دستی انتخاب و کپی کن.");}document.body.removeChild(ta);}
+}
+// ---- tabs ----
+document.querySelectorAll(".tab").forEach(function(t){t.onclick=function(){
+  document.querySelectorAll(".tab").forEach(function(x){x.classList.remove("on");});
+  t.classList.add("on");
+  $("s1").classList.toggle("hidden",t.dataset.t!=="t1");
+  $("s2").classList.toggle("hidden",t.dataset.t!=="t2");
+  $("s3").classList.toggle("hidden",t.dataset.t!=="t3");
+};});
+// ---- endpoint parsing ----
+function parseEp(link){
+  var m=link.match(/^[a-z0-9+.\-]+:\/\/(.+)$/i);if(!m)return null;
+  var proto=m[1].toLowerCase();var body=m[2];
+  if(proto==="ss"){
+    var raw=body.split("#")[0];
+    try{var dec=atob(raw.replace(/-/g,"+").replace(/_/g,"/")+"=");var hp=dec.split("@").pop();
+      var i=hp.lastIndexOf(":");if(i<0)return null;return{h:hp.slice(0,i),p:parseInt(hp.slice(i+1),10),pr:proto};
+    }catch(e){return null;}
+  }
+  var auth=body.split("?")[0].split("#")[0].split("@").pop();
+  var i=auth.lastIndexOf(":");if(i<0)return null;
+  var host=auth.slice(0,i).replace(/^\[(.*)\]$/,"$1"),port=auth.slice(i+1);
+  if(!/^\d+$/.test(port))return null;
+  return{h:host,p:parseInt(port,10),pr:proto};
+}
+// ---- network probes (browser-safe) ----
+function dnsTime(host){
+  var t0=performance.now();
+  return fetch("https://dns.google/resolve?name="+encodeURIComponent(host)+"&type=A",{cache:"no-store"})
+    .then(function(r){return r.json();}).then(function(j){
+      return{ms:Math.round(performance.now()-t0),ok:!!(j.Answer&&j.Answer.length>0)};
+    }).catch(function(){return{ms:-1,ok:false};});
+}
+function portTime(host,port){
+  if(port!==443&&port!==80)return Promise.resolve(null); // browser can't touch other ports
+  var t0=performance.now();
+  return new Promise(function(res){
+    var ws;var done=false;
+    try{ws=new WebSocket((port===443?"wss://":"ws://")+host);}catch(e){return res(null);}
+    function fin(){if(done)return;done=true;res(Math.round(performance.now()-t0));try{ws.close();}catch(e){}}
+    var to=setTimeout(fin,9000);
+    ws.onopen=fin;ws.onerror=fin;ws.onclose=function(){fin();};
+  });
+}
+// ---- boot: relative fetch (GitHub Pages) ----
+function loadBase(){
+  Promise.all([fetch(SUBS_TXT).then(function(r){if(!r.ok)throw new Error("subs");return r.text();}),
+              fetch(SUBS_JSON).then(function(r){if(!r.ok)throw new Error("json");return r.json();}),
+              fetch(ALL).then(function(r){if(!r.ok)throw new Error("all");return r.text();})])
+    .then(function(x){
+      ST.subsMeta=x[1];ST.links=x[2].split("\n").filter(Boolean);
+      renderSubs(x[0],x[1]);renderCfg();
+    })
+    .catch(function(e){
+      $("sublist").innerHTML='<div class="chip bad">داده‌ها لود نشد</div><div class="hint">اگه این صفحه رو با file:// باز کردی، از آدرس Pages استفاده کن: <span class="mono">https://skydencer.github.io/v2ray-config/</span></div>';
+      toast("خطای لود داده: "+esc(e.message));
+    });
+}
+function metaFor(url){
+  for(var i=0;i<ST.subsMeta.length;i++){var s=ST.subsMeta[i];
+    if(s.url&&url.indexOf(s.url.slice(0,40))===0)return s;
+  }
+  return null;
+}
+function renderSubs(txt,meta){
+  var lines=txt.split("\n").map(function(s){return s.trim();}).filter(Boolean);
+  ST.subs=lines;
+  $("nSubs").textContent="("+lines.length+" تایی)";
+  var box=$("sublist");box.innerHTML="";
+  lines.forEach(function(u){
+    var m=metaFor(u)||{};
+    var d=document.createElement("div");
+    d.className="cfig";
+    d.innerHTML='<div class="grow"><div class="host">'+esc(m.name||u.slice(0,60))+'</div>'+
+      '<div class="meta"><span class="chip b">'+esc(m.kind||"?")+'</span> '+(m.config_count!=null?m.config_count+" کانفیگ":"")+
+      ' '+(m.protocols||[]).map(function(p){return '<span class="chip b">'+esc(p)+'</span>';}).join(" ")+'</div>'+
+      '<div class="mono" style="margin-top:3px">'+esc(u)+'</div></div>'+
+      '<div style="flex:0 0 auto"><button data-u="'+esc(u)+'" class="tsub" style="padding:5px 10px;font-size:12px">تست</button></div>';
+    var btn=d.querySelector(".tsub");
+    btn.onclick=function(){testSub(btn,u);};
+    box.appendChild(d);
+  });
+}
+function testSub(btn,url){
+  btn.disabled=true;btn.textContent="در حال…";
+  var t0=Date.now();
+  var ctrl=new AbortController();var to=setTimeout(function(){ctrl.abort();},15000);
+  fetch(url,{signal:ctrl.signal}).then(function(r){return r.text();}).then(function(txt){
+    clearTimeout(to);btn.disabled=false;btn.textContent="تست";
+    var ls=txt.split("\n").filter(function(l){return/^[a-z+]+:\/\//i.test(l.trim());});
+    var pc={};ls.forEach(function(l){var m=l.trim().match(/^([a-z0-9+]+):\/\//i);if(m)pc[m[1].toLowerCase()]=(pc[m[1].toLowerCase()]||0)+1;});
+    var s=Object.keys(pc).map(function(k){return k+"×"+pc[k];}).join("، ");
+    btn.innerHTML='<span class="chip ok">زنده</span> <span class="hint">'+ls.length+" کانفیگ ("+esc(s)+") "+(Date.now()-t0)+"ms</span>";
+    // fold these links into the pool so the user can test them too
+    ls.forEach(function(l){if(ST.links.indexOf(l)<0)ST.links.push(l);});
+  }).catch(function(e){
+    clearTimeout(to);btn.disabled=false;btn.textContent="تست";
+    btn.innerHTML='<span class="chip na">دسترسی ندارد</span> <span class="hint">'+(e.name==="AbortError"?"timeout":"CORS — URL رو مستقیم توی کلاینت ایمپورت کن")+'</span>';
+  });
+}
+// ---- TEST ALL: fetch every sub, sample endpoints, rank ----
+$("runAll").onclick=function(){
+  var k=4; // sample per sub
+  var progWrap=$("progWrap");progWrap.classList.remove("hidden");$("progTxt").textContent="در حال کشیدن سابات…";
+  var jobs=[];
+  ST.subs.forEach(function(url){
+    jobs.push(fetch(url,{cache:"no-store"}).then(function(r){return r.text();}).then(function(txt){
+      var ls=txt.split("\n").filter(function(l){return/^[a-z+]+:\/\//i.test(l.trim());});
+      return{url:url,ok:true,lines:ls};
+    }).catch(function(e){return{url:url,ok:false,err:e.name==="AbortError"?"timeout":"CORS/شبکه"};}));
+  });
+  Promise.all(jobs).then(function(res){
+    // sample unique endpoints from the LIVE content (prefer live over repo cache)
+    var seen={},picks=[];
+    res.forEach(function(j){if(!j.ok)return;
+      j.lines.forEach(function(l){var ep=parseEp(l);if(!ep)return;
+        var key=ep.h+":"+ep.p;if(seen[key])return;seen[key]=true;
+        var c=picks._c=picks._c||{};c[ep.pr]=c[ep.pr]||0;
+        if(c[ep.pr]<=k){c[ep.pr]++;picks.push({ep:ep,link:l});}
+      });
+    });
+    runProbe(picks,res);
+  });
+};
+function runProbe(picks,res){
+  var total=picks.length;var done=0;
+  $("progTxt").textContent="تست "+total+" نمونه…";
+  var results=[];
+  var i=0;
+  function next(){
+    if(i>=total){finishProbe();return;}
+    var item=picks[i++];
+    Promise.all([dnsTime(item.ep.h),portTime(item.ep.h,item.ep.p)]).then(function(rs){
+      var dns=rs[0],pt=rs[1];
+      var r={host:item.ep.h,port:item.ep.p,proto:item.ep.pr,link:item.link,ms:null,status:"na"};
+      if(pt!=null){r.status="ok";r.ms=pt;}
+      else if(item.ep.p!==443&&item.ep.p!==80){r.status="na";}
+      else{r.status="fail";}
+      r.dnsOk=dns.ok;
+      results.push(r);
+    }).finally(function(){
+      done++;$("pbar").style.width=Math.round(done/total*100)+"%";
+      setTimeout(next,30); // gentle pacing: don't fire 50 at once
+    });
+  }
+  next();
+  function finishProbe(){
+    $("progTxt").textContent="انجام شد: "+results.filter(function(r){return r.status==="ok";}).length+" زنده از "+total+" نمونه";
+    var live=results.filter(function(r){return r.status==="ok";}).sort(function(a,b){return a.ms-b.ms;});
+    ST.best=live;
+    ST.sel=new Set(live.map(function(r){return r.link;}));
+    renderBest();
+  }
+}
+function renderBest(){
+  var card=$("bestCard");card.classList.remove("hidden");
+  var box=$("bestList");box.innerHTML="";
+  if(!ST.best.length){box.innerHTML='<div class="chip bad">هیچ نمونه‌ای زنده نبود</div><div class="hint">ساب‌ها قدیمی‌اند یا از این شبکه رسایی ندارند؛ یک بار دیگر بزن یا با test.py روی کامپیوتر تست کن.</div>';return;}
+  ST.best.forEach(function(r){
+    var d=document.createElement("label");
+    d.className="cfig";
+    d.innerHTML='<input type="checkbox" data-l="'+esc(r.link)+'" checked style="width:20px;height:20px;accent-color:#2563eb;margin-top:4px">'+
+      '<div class="grow"><div class="host"><span class="chip ok">'+r.ms+' ms</span> '+esc(r.host)+':'+r.port+'</div>'+
+      '<div class="meta">'+r.proto+' · DNS '+(r.dnsOk?"✔":"✘")+'</div></div>';
+    d.querySelector("input").onchange=updateSel;
+    box.appendChild(d);
+  });
+  updateSel();
+}
+function updateSel(){
+  var n=0;
+  document.querySelectorAll("#bestList input:checked").forEach(function(c){n++;ST.sel.add(c.dataset.l);});
+  document.querySelectorAll("#bestList input:not(:checked)").forEach(function(c){ST.sel.delete(c.dataset.l);});
+  $("selN").textContent=n;$("bbN").textContent=n;
+  var bar=$("bbar");bar.style.display=n?"block":"none";
+}
+$("selAll").onclick=function(){
+  document.querySelectorAll("#bestList input").forEach(function(c){c.checked=true;});updateSel();
+};
+function topN(n){return ST.best.slice(0,n).map(function(r){return r.link;});}
+function copyList(ls,msg){
+  if(!ls.length){toast("لیستی برای کپی نبود — اول تست بگیر");return;}
+  copyText(ls.join("\n"),msg);
+  var g=$("importGuide");g.style.display="block";
+  g.innerHTML="<b>حالا توی گوشی:</b> اپ رو باز کن ← <b>V2rayNG</b>: منوی ⋮ → <b>Import</b> → <b>Import from clipboard</b> (هر خط = یک کانفیگ) · <b>v2rayPSI / V2rayBox</b>: <b>Import → From clipboard</b>. چند خطی بودن یعنی همه باهم اضافه می‌شن.";
+  g.scrollIntoView({behavior:"smooth",block:"center"});
+}
+$("copyTop10").onclick=function(){copyList(topN(10),"۱۰ تا برتر کپی شد ✔ — حالا Import from clipboard بزن");};
+$("copyTop20").onclick=function(){copyList(topN(20),"۲۰ تا برتر کپی شد ✔ — حالا Import from clipboard بزن");};
+$("copySel").onclick=function(){copyList(Array.from(ST.sel).filter(function(l){return topN(9999).indexOf(l)>=0;}),"انتخاب‌هایت کپی شد ✔");};
+$("bbCopy").onclick=$("copySel").onclick;
+// ---- browse-all tab ----
+function renderCfg(){
+  var pc={};ST.links.forEach(function(l){var ep=parseEp(l);if(ep)pc[ep.pr]=(pc[ep.pr]||0)+1;});
+  ST.protoCounts=pc;
+  $("nCfg").textContent=ST.links.length.toLocaleString("fa-IR");
+  var sel=$("protoSel");sel.innerHTML='<option value="">همه ('+ST.links.length.toLocaleString("fa-IR")+')</option>';
+  Object.keys(pc).sort().forEach(function(p){
+    sel.insertAdjacentHTML("beforeend",'<option value="'+esc(p)+'">'+esc(p)+" ("+pc[p]+")</option>");
+  });
+  sel.onchange=renderCfgRows;
+  $("moreBtn").onclick=function(){ST.shown+=200;this.textContent="+"+(ST.shown+200)+" تا";renderCfgRows();};
+  $("copyProto").onclick=function(){
+    var p=$("protoSel").value;
+    var ls=p?ST.links.filter(function(l){var ep=parseEp(l);return ep&&ep.pr===p;}):ST.links;
+    copyText(ls.join("\n"),ls.length+" لینک کپی شد ✔ (خط به خط ایمپورت)");
+  };
+  renderCfgRows();
+}
+function renderCfgRows(){
+  var p=$("protoSel").value;
+  var rows=p?ST.links.filter(function(l){var ep=parseEp(l);return ep&&ep.pr===p;}):ST.links;
+  var box=$("cfgList");box.innerHTML="";
+  var n=Math.min(rows.length,ST.shown);
+  var frag=document.createDocumentFragment();
+  for(var i=0;i<n;i++){
+    var l=rows[i],ep=parseEp(l)||{h:"?",p:"?",pr:"?"};
+    var d=document.createElement("div");d.className="cfig";
+    var rem="";var m=l.match(/#(.+)$/);
+    if(m){try{rem=atob(m[1].replace(/-/g,"+").replace(/_/g,"/").replace(/=+$/,"")+"=");}catch(e){rem=m[1];}}
+    d.innerHTML='<div class="grow"><div class="host">'+esc(ep.h)+':'+esc(ep.p)+(rem?' <span class="hint">'+esc(rem)+'</span>':"")+'</div>'+
+      '<div class="meta">'+ep.pr+' · <span class="chip b">'+esc(ep.pr)+'</span></div></div>'+
+      '<button data-i="'+i+'" class="ccl" style="flex:0 0 auto;padding:5px 10px;font-size:12px">کپی</button>';
+    d.querySelector(".ccl").onclick=(function(link){return function(){copyText(link,"کپی شد ✔ — توی اپ: Import → clipboard");};})(l);
+    frag.appendChild(d);
+  }
+  box.appendChild(frag);
+  if(rows.length>n)box.insertAdjacentHTML("beforeend",'<div class="hint" style="margin-top:6px">'+(n)+" از "+rows.length+" — برای ادامه «+۲۰۰ تا»</div>");
+}
+loadBase();
+})();
+</script>
+</body>
+</html>
