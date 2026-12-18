@@ -581,7 +581,6 @@ function boot(){
     $("subList").innerHTML='<p class="hint" style="padding:8px">'+esc(LANG==="fa"?"لود داده با مشکل ("+e.message+") — صفحه رو دوباره باز کن.":"Data load error ("+e.message+") — reload the page.")+'</p>';
   });
 }
-applyI18n();
 /* ===== subs ===== */
 var renderedSub={};
 function metaFor(url){
@@ -1019,6 +1018,7 @@ function loadFeed(){
 /* ===== go ===== */
 boot();
 renderHelp();renderAbout();loadFeed();
+applyI18n();
 })();
 </script>
 </body>
