@@ -1,0 +1,6 @@
+{
+  "note": "Feed sources. subs = any subscription URL. channels = PUBLIC telegram channel usernames (web preview t.me/s/<name>).",
+  "subs": [],
+  "channels": ["Outline_Vpn"],
+  "proxy": "http://127.0.0.1:10808"
+}
